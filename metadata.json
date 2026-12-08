@@ -1,0 +1,6 @@
+{
+  "name": "BursaLog — Jurnal Trading & Portofolio Saham Indonesia",
+  "description": "Aplikasi journaling recap transaksi beli/jual saham BEI, dashboard portofolio interaktif, database emiten dengan sektor & grup konglomerasi, kalkulator average & simulasi trade, ekspor Excel/PDF, pengingat jurnal harian, dan pembaruan harga emiten otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

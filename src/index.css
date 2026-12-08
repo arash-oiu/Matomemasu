@@ -1,0 +1,522 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Calm dimmed porcelain & logo-violet-tinted neutral palette for Light Mode */
+  html:not(.dark) {
+    color-scheme: light;
+    --color-slate-50: #eeeaf8;
+    --color-slate-100: #e3ddf4;
+    --color-slate-200: #cfc5ea;
+    --color-slate-300: #b3a4dc;
+  }
+
+  /* Deep pitch-black / obsidian palette exclusively for Dark Mode */
+  html.dark {
+    color-scheme: dark;
+    --color-slate-950: #000000;
+    --color-slate-900: #0a0a0c;
+    --color-slate-800: #16161a;
+    --color-slate-700: #26262c;
+    --color-slate-600: #3f3f46;
+    --color-slate-500: #71717a;
+    --color-slate-400: #a1a1aa;
+    --color-slate-300: #d4d4d8;
+    --color-slate-200: #e4e4e7;
+    --color-slate-100: #f4f4f5;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  select option,
+  select optgroup {
+    background-color: #f4f1fb;
+    color: #0f172a;
+  }
+
+  html.dark select option,
+  html.dark select optgroup {
+    background-color: #0a0a0c;
+    color: #f4f4f5;
+  }
+}
+
+/* Soften pure-white surfaces exclusively in Light Mode without dulling text-white or breaking hover/focus utilities */
+@layer utilities {
+  :where(html:not(.dark)) .bg-white {
+    background-color: #f4f1fb;
+  }
+  :where(html:not(.dark)) .bg-white\/95 {
+    background-color: rgba(244, 241, 251, 0.94);
+  }
+  :where(html:not(.dark)) .bg-white\/92 {
+    background-color: rgba(243, 240, 251, 0.91);
+  }
+  :where(html:not(.dark)) .bg-white\/90 {
+    background-color: rgba(243, 240, 251, 0.88);
+  }
+  :where(html:not(.dark)) .bg-white\/85 {
+    background-color: rgba(242, 239, 250, 0.84);
+  }
+  :where(html:not(.dark)) .bg-white\/80 {
+    background-color: rgba(242, 239, 250, 0.80);
+  }
+  :where(html:not(.dark)) .bg-white\/75 {
+    background-color: rgba(240, 236, 250, 0.78);
+  }
+  :where(html:not(.dark)) .bg-white\/70 {
+    background-color: rgba(240, 236, 250, 0.72);
+  }
+}
+
+/* Matomemasu abstract cloud / vapor mist background ("embun uap"):
+   Light Mode: Dimmed Soft White + Richer Logo-Violet-Tinted White (#5B21B6 / #4C1D95 mist)
+   Dark Mode: Deep Pitch Black + Midnight Logo-Violet-Tinted Black (#5B21B6 mist) */
+.app-brand-bg {
+  position: relative;
+  background-color: #e4dcf7;
+  background-image:
+    radial-gradient(ellipse 74% 56% at 12% 10%, rgba(249, 247, 254, 0.90) 0%, rgba(249, 247, 254, 0) 68%),
+    radial-gradient(ellipse 68% 54% at 88% 10%, rgba(91, 33, 182, 0.25) 0%, rgba(91, 33, 182, 0.11) 44%, transparent 74%),
+    radial-gradient(ellipse 78% 64% at 18% 86%, rgba(76, 29, 149, 0.23) 0%, rgba(91, 33, 182, 0.10) 42%, transparent 74%),
+    radial-gradient(ellipse 64% 52% at 80% 78%, rgba(248, 245, 254, 0.84) 0%, rgba(206, 189, 243, 0.42) 48%, transparent 76%),
+    radial-gradient(ellipse 58% 48% at 50% 44%, rgba(91, 33, 182, 0.11) 0%, rgba(214, 198, 245, 0.34) 48%, transparent 74%),
+    linear-gradient(150deg, #f0ecfa 0%, #e0d6f6 36%, #ece7f9 68%, #d4c6f2 100%);
+  background-attachment: fixed;
+}
+
+html.dark .app-brand-bg {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 70% 56% at 84% 10%, rgba(91, 33, 182, 0.34) 0%, rgba(76, 29, 149, 0.14) 42%, transparent 74%),
+    radial-gradient(ellipse 74% 60% at 16% 86%, rgba(76, 29, 149, 0.30) 0%, rgba(46, 16, 101, 0.16) 46%, transparent 76%),
+    radial-gradient(ellipse 58% 48% at 48% 38%, rgba(91, 33, 182, 0.14) 0%, rgba(18, 6, 36, 0.32) 52%, transparent 78%),
+    radial-gradient(ellipse 62% 50% at 20% 18%, rgba(0, 0, 0, 0.85) 0%, transparent 70%),
+    linear-gradient(160deg, #000000 0%, #0b0416 48%, #000000 78%, #130726 100%);
+  background-attachment: fixed;
+}
+
+/* Coordinated Matomemasu vapor-mist chrome surfaces (Sidebar, Header, Footer) */
+.app-chrome-sidebar {
+  background-color: #e6dff8;
+  background-image:
+    radial-gradient(ellipse 115% 44% at 18% 6%, rgba(250, 248, 255, 0.92) 0%, rgba(250, 248, 255, 0) 70%),
+    radial-gradient(ellipse 110% 42% at 92% 30%, rgba(91, 33, 182, 0.22) 0%, rgba(91, 33, 182, 0.08) 52%, transparent 78%),
+    radial-gradient(ellipse 120% 48% at 12% 92%, rgba(76, 29, 149, 0.23) 0%, rgba(91, 33, 182, 0.09) 48%, transparent 78%),
+    linear-gradient(175deg, #f3f0fc 0%, #e3daf6 42%, #eeeaf9 72%, #d8cbf3 100%);
+}
+
+html.dark .app-chrome-sidebar {
+  background-color: #05020b;
+  background-image:
+    radial-gradient(ellipse 120% 42% at 88% 12%, rgba(91, 33, 182, 0.34) 0%, rgba(76, 29, 149, 0.12) 48%, transparent 78%),
+    radial-gradient(ellipse 120% 48% at 14% 88%, rgba(76, 29, 149, 0.30) 0%, rgba(46, 16, 101, 0.14) 50%, transparent 78%),
+    linear-gradient(178deg, #06030d 0%, #120724 44%, #05020b 74%, #180930 100%);
+}
+
+.app-chrome-header {
+  background-color: rgba(235, 228, 250, 0.90);
+  background-image:
+    radial-gradient(ellipse 46% 180% at 8% 50%, rgba(250, 248, 255, 0.88) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 180% at 86% 20%, rgba(91, 33, 182, 0.22) 0%, rgba(91, 33, 182, 0.08) 52%, transparent 78%),
+    radial-gradient(ellipse 36% 160% at 48% 85%, rgba(76, 29, 149, 0.13) 0%, transparent 74%),
+    linear-gradient(95deg, rgba(244, 240, 253, 0.92) 0%, rgba(226, 217, 247, 0.90) 42%, rgba(239, 234, 251, 0.90) 72%, rgba(215, 202, 245, 0.92) 100%);
+}
+
+html.dark .app-chrome-header {
+  background-color: rgba(8, 3, 16, 0.90);
+  background-image:
+    radial-gradient(ellipse 44% 180% at 12% 50%, rgba(76, 29, 149, 0.26) 0%, transparent 74%),
+    radial-gradient(ellipse 46% 180% at 86% 25%, rgba(91, 33, 182, 0.32) 0%, rgba(76, 29, 149, 0.12) 50%, transparent 78%),
+    linear-gradient(95deg, rgba(6, 2, 13, 0.92) 0%, rgba(18, 7, 36, 0.90) 46%, rgba(7, 3, 15, 0.92) 76%, rgba(25, 10, 48, 0.92) 100%);
+}
+
+.app-chrome-footer {
+  background-color: #e4dcf6;
+  background-image:
+    radial-gradient(ellipse 52% 170% at 14% 55%, rgba(76, 29, 149, 0.19) 0%, rgba(91, 33, 182, 0.08) 48%, transparent 76%),
+    radial-gradient(ellipse 48% 170% at 84% 40%, rgba(249, 247, 254, 0.85) 0%, rgba(208, 193, 243, 0.36) 52%, transparent 78%),
+    linear-gradient(95deg, #f0ecfa 0%, #e1d7f5 38%, #ede8f9 70%, #d6c8f2 100%);
+}
+
+html.dark .app-chrome-footer {
+  background-color: #06020e;
+  background-image:
+    radial-gradient(ellipse 54% 170% at 16% 60%, rgba(76, 29, 149, 0.28) 0%, rgba(46, 16, 101, 0.12) 50%, transparent 78%),
+    radial-gradient(ellipse 46% 170% at 84% 35%, rgba(91, 33, 182, 0.28) 0%, transparent 76%),
+    linear-gradient(95deg, #000000 0%, #100620 42%, #06020e 74%, #180930 100%);
+}
+
+
+/* Soft animated vapor cloud layers for Home & atmospheric header aura (compositor-only transforms) */
+@keyframes vaporDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes vaporDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) scale(1.08);
+  }
+}
+
+@keyframes vaporDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, 14px, 0) scale(1.05);
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes logoAuraPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.05);
+  }
+}
+
+.animate-vapor-a {
+  animation: vaporDriftA 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-vapor-b {
+  animation: vaporDriftB 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-vapor-c {
+  animation: vaporDriftC 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-logo-float {
+  animation: logoFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-logo-aura {
+  animation: logoAuraPulse 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes statPopInOut {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0) scale(0.92);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.02);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -7px, 0) scale(0.94);
+  }
+}
+
+.animate-stat-pop {
+  animation: statPopInOut 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Smooth lightweight pop-out entrance when switching between Home and app menus */
+@keyframes pagePopSmooth {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.986);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-page-pop {
+  animation: pagePopSmooth 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Smooth Light <-> Dark theme crossfade via View Transitions API + CSS fallback */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: themeFadeOut;
+}
+
+::view-transition-new(root) {
+  animation-name: themePopFadeIn;
+}
+
+@keyframes themeFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.006);
+  }
+}
+
+@keyframes themePopFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow !important;
+  transition-duration: 380ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Subtle tactile micro-zoom when cursor touches text and interactive controls */
+h1,
+h2,
+h3,
+h4,
+p,
+label,
+a,
+th,
+dt,
+dd {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms ease;
+}
+
+h1:hover,
+h2:hover,
+h3:hover,
+h4:hover,
+p:hover,
+label:hover,
+a:hover,
+th:hover,
+dt:hover,
+dd:hover {
+  transform: scale(1.016);
+  transform-origin: left center;
+}
+
+.text-center h1:hover,
+.text-center h2:hover,
+.text-center h3:hover,
+.text-center h4:hover,
+.text-center p:hover,
+h1.text-center:hover,
+h2.text-center:hover,
+h3.text-center:hover,
+p.text-center:hover,
+th.text-center:hover {
+  transform-origin: center center;
+}
+
+.text-right h1:hover,
+.text-right h2:hover,
+.text-right h3:hover,
+.text-right p:hover,
+th.text-right:hover {
+  transform-origin: right center;
+}
+
+button:not(:disabled):not(.no-hover-zoom) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:not(:disabled):not(.no-hover-zoom):hover {
+  transform: scale(1.022);
+}
+
+button:not(:disabled):not(.no-hover-zoom):active {
+  transform: scale(0.985);
+}
+
+/* Prevent double-zooming text nested inside a hovered button or link */
+button:hover h1,
+button:hover h2,
+button:hover h3,
+button:hover h4,
+button:hover p,
+button:hover label,
+a:hover h1,
+a:hover h2,
+a:hover h3,
+a:hover h4,
+a:hover p,
+a:hover label {
+  transform: none;
+}
+
+/* Never interfere with running CSS animations or Lightweight Charts internals */
+[class*="animate-"]:hover,
+.tv-lightweight-charts *:hover {
+  transform: none;
+}
+
+/* Custom subtle scrollbars for dense data tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Interactive card hover elevation + subtle scale & color ring highlight */
+.td-card-interactive,
+.td-card-kpi {
+  position: relative;
+  will-change: transform;
+  box-shadow: 0 2px 12px -4px rgba(91, 33, 182, 0.11);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+html.dark .td-card-interactive,
+html.dark .td-card-kpi {
+  box-shadow: none;
+}
+
+.td-card-interactive:hover {
+  z-index: 20;
+  transform: translateY(-2px) scale(1.004);
+  border-color: rgba(91, 33, 182, 0.62);
+  box-shadow:
+    0 14px 28px -12px rgba(91, 33, 182, 0.28),
+    0 0 0 2px rgba(91, 33, 182, 0.18);
+}
+
+.td-card-kpi:hover {
+  z-index: 20;
+  transform: translateY(-3px) scale(1.018);
+  border-color: rgba(91, 33, 182, 0.68);
+  box-shadow:
+    0 16px 32px -12px rgba(91, 33, 182, 0.30),
+    0 0 0 2px rgba(91, 33, 182, 0.20);
+}
+
+.td-card-interactive:focus-within,
+.td-card-kpi:focus-within {
+  z-index: 25;
+}
+
+.td-card-kpi.td-highlight-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow:
+    0 14px 30px -12px rgba(16, 185, 129, 0.24),
+    0 0 0 2px rgba(16, 185, 129, 0.16);
+}
+
+.td-card-kpi.td-highlight-rose:hover {
+  border-color: rgba(244, 63, 94, 0.55);
+  box-shadow:
+    0 14px 30px -12px rgba(244, 63, 94, 0.24),
+    0 0 0 2px rgba(244, 63, 94, 0.16);
+}
+
+html.dark .td-card-interactive:hover {
+  border-color: rgba(167, 139, 250, 0.52);
+  box-shadow:
+    0 14px 32px -12px rgba(139, 92, 246, 0.28),
+    0 0 0 2px rgba(167, 139, 250, 0.18);
+}
+
+html.dark .td-card-kpi:hover {
+  border-color: rgba(167, 139, 250, 0.58);
+  box-shadow:
+    0 16px 34px -12px rgba(139, 92, 246, 0.32),
+    0 0 0 2px rgba(167, 139, 250, 0.22);
+}
+
+html.dark .td-card-kpi.td-highlight-emerald:hover {
+  border-color: rgba(52, 211, 153, 0.6);
+  box-shadow:
+    0 16px 34px -12px rgba(16, 185, 129, 0.32),
+    0 0 0 2px rgba(52, 211, 153, 0.22);
+}
+
+html.dark .td-card-kpi.td-highlight-rose:hover {
+  border-color: rgba(251, 113, 133, 0.6);
+  box-shadow:
+    0 16px 34px -12px rgba(244, 63, 94, 0.32),
+    0 0 0 2px rgba(251, 113, 133, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
