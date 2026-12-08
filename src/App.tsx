@@ -81,20 +81,14 @@ import { BrandLogo } from './components/BrandLogo';
 import { AppFooter } from './components/AppFooter';
 import { HomeView } from './components/HomeView';
 import { GoogleDriveSyncModal } from './components/GoogleDriveSyncModal';
-import { PrivateAuthGate } from './components/PrivateAuthGate';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import type { User } from 'firebase/auth';
 import {
   CHART_STORAGE_KEYS,
-  addInvitedGoogleEmail,
-  checkPrivateAccess,
-  getDriveAccessToken,
-  removeInvitedGoogleEmail,
-  signInWithGoogleAccount,
+  initGoogleDriveAuth,
   signInWithGoogleDrive,
   signOutGoogleDrive,
-  subscribeAuthUser,
   type MatomemasuCloudBackupPayload,
 } from './services/googleDriveSync';
 
@@ -422,15 +416,7 @@ function AppShell() {
   // Calculator preload state
   const [preloadedHolding, setPreloadedHolding] = useState<PortfolioHolding | null>(null);
 
-  // Private Google Sign-In Gate & Google Drive Cloud Sync state
-  const [authStatus, setAuthStatus] = useState<
-    'checking' | 'unauthenticated' | 'unauthorized' | 'authorized'
-  >('checking');
-  const [isOwner, setIsOwner] = useState(false);
-  const [invitedEmails, setInvitedEmails] = useState<string[]>([]);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [isAccountSigningIn, setIsAccountSigningIn] = useState(false);
-
+  // Optional Google Drive Cloud Sync state
   const [driveModalOpen, setDriveModalOpen] = useState(false);
   const [driveUser, setDriveUser] = useState<User | null>(null);
   const [driveHasToken, setDriveHasToken] = useState(false);
@@ -677,113 +663,20 @@ function AppShell() {
     [activeWorkspaceTabId]
   );
 
-  // Verify Google Sign-In & Private Access allowlist on server whenever Firebase Auth state changes
+  // Track optional Google Drive Cloud Sync auth state
   useEffect(() => {
-    let cancelled = false;
-    const unsubscribe = subscribeAuthUser((user) => {
-      if (cancelled) return;
-      setDriveUser(user);
-      setDriveHasToken(Boolean(user && getDriveAccessToken()));
-
-      if (!user) {
-        setAuthStatus('unauthenticated');
-        setIsOwner(false);
-        setInvitedEmails([]);
-        return;
+    const unsubscribe = initGoogleDriveAuth(
+      (user) => {
+        setDriveUser(user);
+        setDriveHasToken(true);
+      },
+      (user) => {
+        setDriveUser(user);
+        setDriveHasToken(false);
       }
-
-      setAuthStatus('checking');
-      setAuthError(null);
-
-      void checkPrivateAccess(user)
-        .then((result) => {
-          if (cancelled) return;
-          if (result.authorized) {
-            setAuthStatus('authorized');
-            setIsOwner(result.isOwner);
-            setInvitedEmails(result.invitedEmails ?? []);
-          } else {
-            setAuthStatus('unauthorized');
-            setIsOwner(false);
-            setInvitedEmails([]);
-          }
-        })
-        .catch((err) => {
-          if (cancelled) return;
-          setAuthError(err instanceof Error ? err.message : String(err));
-          setAuthStatus('unauthenticated');
-          setIsOwner(false);
-          setInvitedEmails([]);
-        });
-    });
-
-    return () => {
-      cancelled = true;
-      unsubscribe();
-    };
+    );
+    return () => unsubscribe();
   }, []);
-
-  const handleAccountSignIn = useCallback(async () => {
-    setIsAccountSigningIn(true);
-    setAuthError(null);
-    try {
-      await signInWithGoogleAccount();
-    } catch (err) {
-      const code =
-        typeof err === 'object' && err !== null && 'code' in err
-          ? String((err as { code?: unknown }).code)
-          : '';
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-        setAuthError(tr('Login Google dibatalkan.', 'Google sign-in was cancelled.'));
-      } else {
-        setAuthError(
-          tr(
-            'Gagal masuk dengan Google. Pastikan popup browser tidak diblokir.',
-            'Failed to sign in with Google. Please allow browser popups.'
-          )
-        );
-      }
-    } finally {
-      setIsAccountSigningIn(false);
-    }
-  }, [tr]);
-
-  const handleSwitchAccount = useCallback(async () => {
-    setAuthError(null);
-    await signOutGoogleDrive();
-    setDriveUser(null);
-    setDriveHasToken(false);
-    setAuthStatus('unauthenticated');
-    await handleAccountSignIn();
-  }, [handleAccountSignIn]);
-
-  const handleAddInvitedEmail = useCallback(
-    async (email: string) => {
-      const updated = await addInvitedGoogleEmail(email);
-      setInvitedEmails(updated);
-      showToast(
-        tr(
-          `Email ${email} berhasil diundang ke Matomemasu.`,
-          `${email} has been invited to Matomemasu.`
-        )
-      );
-    },
-    [showToast, tr]
-  );
-
-  const handleRemoveInvitedEmail = useCallback(
-    async (email: string) => {
-      const updated = await removeInvitedGoogleEmail(email);
-      setInvitedEmails(updated);
-      showToast(
-        tr(
-          `Akses untuk ${email} telah dicabut.`,
-          `Access for ${email} has been revoked.`
-        )
-      );
-    },
-    [showToast, tr]
-  );
 
   const handleDriveSignIn = useCallback(async (): Promise<boolean> => {
     setIsDriveSigningIn(true);
@@ -826,8 +719,7 @@ function AppShell() {
       setDriveUser(null);
       setDriveHasToken(false);
       setDriveModalOpen(false);
-      setAuthStatus('unauthenticated');
-      showToast(tr('Anda telah keluar dari akun Google.', 'Signed out of Google account.'));
+      showToast(tr('Koneksi Google Drive diputuskan.', 'Google Drive disconnected.'));
     }
   }, [showToast, tr]);
 
@@ -1584,10 +1476,9 @@ function AppShell() {
     []
   );
 
-  // Check feed connectivity once on authorized mount & when device goes online/offline (no distracting auto-refresh loop)
+  // Check feed connectivity once on mount & when device goes online/offline (no distracting auto-refresh loop)
   const initialFeedCheckedRef = useRef(false);
   useEffect(() => {
-    if (authStatus !== 'authorized') return;
     if (!initialFeedCheckedRef.current) {
       initialFeedCheckedRef.current = true;
       void checkMarketFeedStatus(false, false);
@@ -1606,7 +1497,7 @@ function AppShell() {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [authStatus, checkMarketFeedStatus]);
+  }, [checkMarketFeedStatus]);
 
   const handleImportEmitens = useCallback(
     (importedList: Emiten[]) => {
@@ -1650,9 +1541,9 @@ function AppShell() {
     [emitens, showToast, syncAllIdxEmitensFromServer, tr]
   );
 
-  // Automatic daily stock price sync on mount & every 30 min check (only when authorized)
+  // Automatic daily stock price sync on mount & every 30 min check
   useEffect(() => {
-    if (authStatus !== 'authorized' || !brokerSettings.autoUpdatePricesDaily) return;
+    if (!brokerSettings.autoUpdatePricesDaily) return;
 
     const runAutoSync = () => {
       const todayWib = getWibTodayDateString();
@@ -1674,7 +1565,7 @@ function AppShell() {
     runAutoSync();
     const interval = window.setInterval(runAutoSync, 30 * 60 * 1000);
     return () => window.clearInterval(interval);
-  }, [authStatus, brokerSettings.autoUpdatePricesDaily, summary.holdings, syncPricesFromServer]);
+  }, [brokerSettings.autoUpdatePricesDaily, summary.holdings, syncPricesFromServer]);
 
   // Compute daily journal streak & reminder trigger
   const { journalStreak, shouldShowDailyReminder } = useMemo(() => {
@@ -1728,9 +1619,9 @@ function AppShell() {
     return { journalStreak: streak, shouldShowDailyReminder: showReminder };
   }, [trades, reflections, dailyWatchlists, studyCases, theses, reminderSettings]);
 
-  // Fire optional daily browser notification once per day when due (only when authorized)
+  // Fire optional daily browser notification once per day when due
   useEffect(() => {
-    if (authStatus !== 'authorized' || !shouldShowDailyReminder || !reminderSettings.browserNotifications) return;
+    if (!shouldShowDailyReminder || !reminderSettings.browserNotifications) return;
     if (typeof window === 'undefined' || !('Notification' in window)) return;
     if (Notification.permission !== 'granted') return;
 
@@ -1746,7 +1637,7 @@ function AppShell() {
     } catch {
       // ignore
     }
-  }, [authStatus, shouldShowDailyReminder, reminderSettings.browserNotifications]);
+  }, [shouldShowDailyReminder, reminderSettings.browserNotifications]);
 
   // Handlers (persist immediately & synchronously alongside state update so reload never drops edits)
   const handleSaveTrade = (tradeData: Omit<TradeRecord, 'id'>, existingId?: string) => {
@@ -2681,25 +2572,6 @@ function AppShell() {
   };
 
   const isDriveConnected = Boolean(driveUser && driveHasToken);
-
-  // Enforce private Google Sign-In gate before rendering any workspace UI or data
-  if (authStatus !== 'authorized') {
-    return (
-      <>
-        <PrivateAuthGate
-          status={authStatus}
-          userEmail={driveUser?.email ?? null}
-          errorMessage={authError}
-          isSigningIn={isAccountSigningIn}
-          isDark={isDark}
-          onToggleTheme={() => applyThemeWithTransition(!isDark)}
-          onSignIn={() => void handleAccountSignIn()}
-          onSwitchAccount={() => void handleSwitchAccount()}
-        />
-        <OfflineIndicator />
-      </>
-    );
-  }
 
   return (
     <>
@@ -3669,14 +3541,6 @@ function AppShell() {
                       onExportLocalBackup={handleExportLocalBackup}
                       onImportLocalBackup={handleImportLocalBackup}
                       onNotify={showToast}
-                      authUserEmail={driveUser?.email ?? null}
-                      authUserName={driveUser?.displayName ?? null}
-                      authUserPhoto={driveUser?.photoURL ?? null}
-                      isOwner={isOwner}
-                      invitedEmails={invitedEmails}
-                      onAddInvitedEmail={handleAddInvitedEmail}
-                      onRemoveInvitedEmail={handleRemoveInvitedEmail}
-                      onSignOutAccount={handleDriveSignOut}
                     />
                   )}
                 </div>

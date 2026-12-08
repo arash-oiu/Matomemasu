@@ -61,10 +61,6 @@ export interface DriveBackupFileMeta {
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Plain Google Sign-In provider for private app authentication (no Drive scope prompted)
-const loginProvider = new GoogleAuthProvider();
-loginProvider.setCustomParameters({ prompt: 'select_account' });
-
 // Google Drive OAuth provider (requests least-privilege drive.file scope only when user connects Drive)
 const driveProvider = new GoogleAuthProvider();
 for (const scope of SCOPES) {
@@ -74,95 +70,6 @@ for (const scope of SCOPES) {
 // In-memory access token cache ONLY (never persisted to localStorage or sessionStorage)
 let isSigningIn = false;
 let cachedAccessToken: string | null = null;
-
-export const subscribeAuthUser = (callback: (user: User | null) => void) => {
-  return onAuthStateChanged(auth, (user: User | null) => {
-    if (!user) {
-      cachedAccessToken = null;
-    }
-    callback(user);
-  });
-};
-
-export const signInWithGoogleAccount = async (): Promise<User> => {
-  try {
-    isSigningIn = true;
-    const result = await signInWithPopup(auth, loginProvider);
-    return result.user;
-  } finally {
-    isSigningIn = false;
-  }
-};
-
-export const getCurrentFirebaseIdToken = async (
-  forceRefresh = false
-): Promise<string | null> => {
-  const user = auth.currentUser;
-  if (!user) return null;
-  return user.getIdToken(forceRefresh);
-};
-
-export interface PrivateAccessCheckResult {
-  authorized: boolean;
-  isOwner: boolean;
-  email: string;
-  invitedEmails: string[];
-}
-
-export async function checkPrivateAccess(user: User): Promise<PrivateAccessCheckResult> {
-  const idToken = await user.getIdToken();
-  const res = await fetch('/api/access/check', {
-    method: 'GET',
-    headers: { Authorization: `Bearer ${idToken}` },
-  });
-  if (!res.ok) {
-    const data = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(data.error || 'Gagal memverifikasi akses akun Google.');
-  }
-  return (await res.json()) as PrivateAccessCheckResult;
-}
-
-export async function addInvitedGoogleEmail(email: string): Promise<string[]> {
-  const idToken = await getCurrentFirebaseIdToken();
-  if (!idToken) throw new Error('Sesi login Google tidak ditemukan.');
-  const res = await fetch('/api/access/invites', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${idToken}`,
-    },
-    body: JSON.stringify({ email }),
-  });
-  const data = (await res.json().catch(() => ({}))) as {
-    invitedEmails?: string[];
-    error?: string;
-  };
-  if (!res.ok) {
-    throw new Error(data.error || 'Gagal menambahkan email undangan.');
-  }
-  return data.invitedEmails ?? [];
-}
-
-export async function removeInvitedGoogleEmail(email: string): Promise<string[]> {
-  const idToken = await getCurrentFirebaseIdToken();
-  if (!idToken) throw new Error('Sesi login Google tidak ditemukan.');
-  const res = await fetch('/api/access/invites', {
-    method: 'DELETE',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${idToken}`,
-    },
-    body: JSON.stringify({ email }),
-  });
-  const data = (await res.json().catch(() => ({}))) as {
-    invitedEmails?: string[];
-    error?: string;
-  };
-  if (!res.ok) {
-    throw new Error(data.error || 'Gagal menghapus email undangan.');
-  }
-  return data.invitedEmails ?? [];
-}
 
 export const initGoogleDriveAuth = (
   onAuthSuccess?: (user: User, token: string) => void,

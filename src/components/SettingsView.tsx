@@ -6,17 +6,13 @@ import {
   Database,
   Download,
   Globe,
-  LogOut,
   Moon,
   Palette,
   Receipt,
   RotateCcw,
-  Shield,
   Sun,
   Trash2,
   Upload,
-  UserPlus,
-  X,
 } from 'lucide-react';
 import type { AppLanguage, BrokerSettings, ReminderSettings } from '../types';
 import type { MatomemasuCloudBackupPayload } from '../services/googleDriveSync';
@@ -48,14 +44,6 @@ interface SettingsViewProps {
   onExportLocalBackup?: () => void;
   onImportLocalBackup?: (payload: MatomemasuCloudBackupPayload) => void;
   onNotify?: (msg: string) => void;
-  authUserEmail?: string | null;
-  authUserName?: string | null;
-  authUserPhoto?: string | null;
-  isOwner?: boolean;
-  invitedEmails?: string[];
-  onAddInvitedEmail?: (email: string) => Promise<void>;
-  onRemoveInvitedEmail?: (email: string) => Promise<void>;
-  onSignOutAccount?: () => Promise<void>;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -73,14 +61,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onExportLocalBackup,
   onImportLocalBackup,
   onNotify,
-  authUserEmail = null,
-  authUserName = null,
-  authUserPhoto = null,
-  isOwner = false,
-  invitedEmails = [],
-  onAddInvitedEmail,
-  onRemoveInvitedEmail,
-  onSignOutAccount,
 }) => {
   const { language, setLanguage, tr } = useLanguage();
 
@@ -93,44 +73,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [brokerFeedbackType, setBrokerFeedbackType] = useState<'success' | 'error'>('success');
   const [notifFeedback, setNotifFeedback] = useState('');
   const [confirmClear, setConfirmClear] = useState(false);
-  const [inviteDraft, setInviteDraft] = useState('');
-  const [inviteError, setInviteError] = useState('');
-  const [isUpdatingInvites, setIsUpdatingInvites] = useState(false);
-
-  const handleInviteSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!onAddInvitedEmail) return;
-    const cleaned = inviteDraft.trim().toLowerCase();
-    if (!cleaned || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
-      setInviteError(
-        tr('Masukkan alamat email Google yang valid.', 'Please enter a valid Google email address.')
-      );
-      return;
-    }
-    setInviteError('');
-    setIsUpdatingInvites(true);
-    try {
-      await onAddInvitedEmail(cleaned);
-      setInviteDraft('');
-    } catch (err) {
-      setInviteError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setIsUpdatingInvites(false);
-    }
-  };
-
-  const handleRemoveInvite = async (email: string) => {
-    if (!onRemoveInvitedEmail) return;
-    setInviteError('');
-    setIsUpdatingInvites(true);
-    try {
-      await onRemoveInvitedEmail(email);
-    } catch (err) {
-      setInviteError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setIsUpdatingInvites(false);
-    }
-  };
   const [pendingImport, setPendingImport] = useState<{
     fileName: string;
     payload: MatomemasuCloudBackupPayload;
@@ -363,133 +305,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Row 0: Private Google Access & Invited Users */}
-      {authUserEmail && (
-        <section className="td-card-interactive rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              {authUserPhoto ? (
-                <img
-                  src={authUserPhoto}
-                  alt={authUserName || authUserEmail}
-                  referrerPolicy="no-referrer"
-                  className="h-10 w-10 shrink-0 rounded-full border border-slate-200 dark:border-slate-700"
-                />
-              ) : (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5B21B6] text-sm font-bold text-white">
-                  {(authUserName || authUserEmail)[0].toUpperCase()}
-                </div>
-              )}
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                    {tr('Akses Privat Akun Google', 'Private Google Account Access')}
-                  </h2>
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold ${
-                      isOwner
-                        ? 'bg-[#5B21B6]/10 text-[#5B21B6] dark:bg-violet-500/15 dark:text-violet-300'
-                        : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    }`}
-                  >
-                    <Shield className="h-3 w-3" />
-                    {isOwner ? tr('Pemilik', 'Owner') : tr('Akun Diundang', 'Invited Account')}
-                  </span>
-                </div>
-                <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-                  {authUserName ? `${authUserName} · ` : ''}
-                  <span className="font-mono text-slate-700 dark:text-slate-300">
-                    {authUserEmail}
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {onSignOutAccount && (
-              <button
-                type="button"
-                onClick={() => void onSignOutAccount()}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                <span>{tr('Keluar Akun Google', 'Sign Out Google')}</span>
-              </button>
-            )}
-          </div>
-
-          {isOwner && onAddInvitedEmail && onRemoveInvitedEmail && (
-            <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
-              <div className="mb-2.5">
-                <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                  {tr('Daftar Email Google yang Diundang', 'Invited Google Emails')}
-                </h3>
-                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                  {tr(
-                    'Hanya akun pemilik dan alamat email Google di bawah ini yang dapat masuk ke aplikasi Matomemasu.',
-                    'Only the owner account and the Google emails listed below can sign in to Matomemasu.'
-                  )}
-                </p>
-              </div>
-
-              <form onSubmit={(e) => void handleInviteSubmit(e)} className="flex flex-col gap-2 sm:flex-row">
-                <input
-                  type="email"
-                  value={inviteDraft}
-                  onChange={(e) => {
-                    setInviteDraft(e.target.value);
-                    setInviteError('');
-                  }}
-                  placeholder={tr('Masukkan email Google (contoh: rekan@gmail.com)', 'Enter Google email (e.g. friend@gmail.com)')}
-                  className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#5B21B6] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500"
-                />
-                <button
-                  type="submit"
-                  disabled={isUpdatingInvites}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#5B21B6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4C1D95] disabled:opacity-60"
-                >
-                  <UserPlus className="h-3.5 w-3.5" />
-                  <span>{tr('Undang Email', 'Invite Email')}</span>
-                </button>
-              </form>
-
-              {inviteError && (
-                <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">{inviteError}</p>
-              )}
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {invitedEmails.length === 0 ? (
-                  <p className="text-[11px] italic text-slate-400 dark:text-slate-500">
-                    {tr(
-                      'Belum ada akun lain yang diundang — hanya akun pemilik yang dapat masuk.',
-                      'No additional accounts invited yet — only the owner account can access.'
-                    )}
-                  </p>
-                ) : (
-                  invitedEmails.map((email) => (
-                    <div
-                      key={email}
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-[11px] text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
-                    >
-                      <span>{email}</span>
-                      <button
-                        type="button"
-                        onClick={() => void handleRemoveInvite(email)}
-                        disabled={isUpdatingInvites}
-                        title={tr(`Hapus akses ${email}`, `Remove access for ${email}`)}
-                        aria-label={tr(`Hapus akses ${email}`, `Remove access for ${email}`)}
-                        className="rounded p-0.5 text-slate-400 transition-colors hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-400"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
       {/* Row 1: Appearance (Light / Dark Mode) & Language (ID / EN) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Appearance Card */}
