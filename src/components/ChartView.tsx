@@ -87,8 +87,10 @@ import {
   computeSmaSeries,
   computeVolumeMaSeries,
   computeVwapSummary,
+  detectRsiDivergences,
   type ChartCandle,
   type ChartIndicatorConfig,
+  type RsiDivergenceSignal,
   type SmaPeriod,
   type VwapBandSnapshot,
 } from '../utils/chartIndicators';
@@ -98,6 +100,7 @@ import {
   type BandSegment,
   type VwapFillBand,
 } from '../utils/vwapBandPrimitive';
+import { RsiDivergencePrimitive } from '../utils/rsiDivergencePrimitive';
 import {
   ChartDrawingPrimitive,
   DRAWING_COLORS,
@@ -523,6 +526,10 @@ function loadIndicatorConfig(): ChartIndicatorConfig {
         typeof parsed.showRsi === 'boolean'
           ? parsed.showRsi
           : DEFAULT_CHART_INDICATORS.showRsi,
+      showRsiDivergence:
+        typeof parsed.showRsiDivergence === 'boolean'
+          ? parsed.showRsiDivergence
+          : DEFAULT_CHART_INDICATORS.showRsiDivergence,
       rsiPeriod:
         typeof parsed.rsiPeriod === 'number' &&
         Number.isFinite(parsed.rsiPeriod) &&
@@ -799,11 +806,13 @@ export const ChartView: React.FC<ChartViewProps> = ({
   const markersPluginRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const vwapBandFillRef = useRef<VwapBandFillPrimitive | null>(null);
   const drawingPrimitiveRef = useRef<ChartDrawingPrimitive | null>(null);
+  const priceDivergencePrimitiveRef = useRef<RsiDivergencePrimitive | null>(null);
 
   // Synced RSI Sub-pane refs
   const rsiContainerRef = useRef<HTMLDivElement | null>(null);
   const rsiChartRef = useRef<IChartApi | null>(null);
   const rsiSeriesRef = useRef<ISeriesApi<'Line'> | null>(null);
+  const rsiDivergencePrimitiveRef = useRef<RsiDivergencePrimitive | null>(null);
   const syncingRangeRef = useRef(false);
 
   // Interactive Drawing Tools state (persisted per ticker)
@@ -1883,6 +1892,11 @@ export const ChartView: React.FC<ChartViewProps> = ({
     const rsiLookup = new Map<string | number, number>();
     for (const p of rsiRaw) rsiLookup.set(p.time, p.value);
 
+    const rsiDivergences: RsiDivergenceSignal[] =
+      indicatorConfig.showRsi && indicatorConfig.showRsiDivergence
+        ? detectRsiDivergences(candles, indicatorConfig.rsiPeriod)
+        : [];
+
     // Pad initial bars with whitespace points so RSI logical indices align 1:1 with main candlestick bars
     const rsiPaddedData: Array<{ time: Time; value?: number }> = candles.map((c) => {
       const val = rsiLookup.get(c.time);
@@ -1915,6 +1929,7 @@ export const ChartView: React.FC<ChartViewProps> = ({
       yVwapLookup,
       rsiPaddedData,
       rsiLookup,
+      rsiDivergences,
       volumeMaSeries,
       volumeMaLookup,
       candleByTime,
@@ -1925,6 +1940,7 @@ export const ChartView: React.FC<ChartViewProps> = ({
     indicatorConfig.quarterlyVwap,
     indicatorConfig.yearlyVwap,
     indicatorConfig.showRsi,
+    indicatorConfig.showRsiDivergence,
     indicatorConfig.rsiPeriod,
     indicatorConfig.showVolume,
     indicatorConfig.showVolumeMa,
@@ -3338,6 +3354,9 @@ export const ChartView: React.FC<ChartViewProps> = ({
     const vwapBandFill = new VwapBandFillPrimitive();
     candleSeries.attachPrimitive(vwapBandFill);
 
+    const priceDivergencePrimitive = new RsiDivergencePrimitive('price');
+    candleSeries.attachPrimitive(priceDivergencePrimitive);
+
     const drawingPrimitive = new ChartDrawingPrimitive();
     candleSeries.attachPrimitive(drawingPrimitive);
 
@@ -3547,6 +3566,8 @@ export const ChartView: React.FC<ChartViewProps> = ({
     yVwapBandRefs.current = yVwapBands;
     markersPluginRef.current = markersPlugin;
     vwapBandFillRef.current = vwapBandFill;
+    priceDivergencePrimitiveRef.current = priceDivergencePrimitive;
+    priceDivergencePrimitive.setDivergences(indicatorLookupRef.current.rsiDivergences);
     drawingPrimitiveRef.current = drawingPrimitive;
 
     const resizeObserver = new ResizeObserver((entries) => {
@@ -3674,6 +3695,7 @@ export const ChartView: React.FC<ChartViewProps> = ({
       volumeMaSeriesRef.current = null;
       markersPluginRef.current = null;
       vwapBandFillRef.current = null;
+      priceDivergencePrimitiveRef.current = null;
       drawingPrimitiveRef.current = null;
       chart.remove();
       chartRef.current = null;
@@ -3790,14 +3812,19 @@ export const ChartView: React.FC<ChartViewProps> = ({
       }
     });
 
+    const rsiDivergencePrimitive = new RsiDivergencePrimitive('rsi');
+    rsiSeries.attachPrimitive(rsiDivergencePrimitive);
+
     rsiChartRef.current = rsiChart;
     rsiSeriesRef.current = rsiSeries;
+    rsiDivergencePrimitiveRef.current = rsiDivergencePrimitive;
 
-    // Immediately populate current RSI data & align range with main chart
+    // Immediately populate current RSI data, divergence overlays & align range with main chart
     const initialRsiData = indicatorLookupRef.current.rsiPaddedData;
     if (initialRsiData.length > 0) {
       rsiSeries.setData(initialRsiData);
     }
+    rsiDivergencePrimitive.setDivergences(indicatorLookupRef.current.rsiDivergences);
     const mainRange = chartRef.current?.timeScale().getVisibleLogicalRange();
     if (mainRange) {
       syncingRangeRef.current = true;
@@ -3820,6 +3847,7 @@ export const ChartView: React.FC<ChartViewProps> = ({
 
     return () => {
       resizeObserver.disconnect();
+      rsiDivergencePrimitiveRef.current = null;
       rsiSeriesRef.current = null;
       rsiChart.remove();
       rsiChartRef.current = null;
@@ -3848,8 +3876,10 @@ export const ChartView: React.FC<ChartViewProps> = ({
     return () => window.cancelAnimationFrame(raf);
   }, [isVisible]);
 
-  // Keep RSI series data and horizontal range synced whenever candles or RSI period change
+  // Keep RSI series data, divergence lines, and horizontal range synced whenever candles or RSI settings change
   useEffect(() => {
+    priceDivergencePrimitiveRef.current?.setDivergences(computedIndicators.rsiDivergences);
+    rsiDivergencePrimitiveRef.current?.setDivergences(computedIndicators.rsiDivergences);
     if (!indicatorConfig.showRsi || !rsiSeriesRef.current || !rsiChartRef.current) return;
     rsiSeriesRef.current.setData(computedIndicators.rsiPaddedData);
     const mainRange = chartRef.current?.timeScale().getVisibleLogicalRange();
@@ -3861,7 +3891,11 @@ export const ChartView: React.FC<ChartViewProps> = ({
         syncingRangeRef.current = false;
       }
     }
-  }, [indicatorConfig.showRsi, computedIndicators.rsiPaddedData]);
+  }, [
+    indicatorConfig.showRsi,
+    computedIndicators.rsiPaddedData,
+    computedIndicators.rsiDivergences,
+  ]);
 
   // Sync arithmetic / logarithmic price scale mode on the right axis
   useEffect(() => {
@@ -6429,6 +6463,31 @@ export const ChartView: React.FC<ChartViewProps> = ({
                         OS
                       </span>
                     )}
+                    {indicatorConfig.showRsiDivergence &&
+                      (() => {
+                        const latestDiv =
+                          computedIndicators.rsiDivergences.length > 0
+                            ? computedIndicators.rsiDivergences[
+                                computedIndicators.rsiDivergences.length - 1
+                              ]
+                            : null;
+                        if (!latestDiv || latestDiv.confirmedBarsAgo > 15) return null;
+                        const isBull = latestDiv.type === 'bullish';
+                        return (
+                          <span
+                            className={`rounded px-1.5 py-0.2 text-[10px] font-bold ${
+                              isBull
+                                ? 'bg-emerald-500/22 text-emerald-300'
+                                : 'bg-rose-500/22 text-rose-300'
+                            }`}
+                          >
+                            {isBull ? 'Bull Div' : 'Bear Div'}
+                            {latestDiv.confirmedBarsAgo === 0
+                              ? ` · ${tr('Baru', 'New')}`
+                              : ` · ${latestDiv.confirmedBarsAgo}b`}
+                          </span>
+                        );
+                      })()}
                   </div>
                   <div ref={rsiContainerRef} className="h-full w-full" />
                 </div>
@@ -6622,28 +6681,54 @@ export const ChartView: React.FC<ChartViewProps> = ({
                 </button>
               </div>
 
-              {/* RSI Quick Toggle Chip */}
-              <button
-                type="button"
-                onClick={() =>
-                  setIndicatorConfig((prev) => ({ ...prev, showRsi: !prev.showRsi }))
-                }
-                title={`Relative Strength Index (RSI ${indicatorConfig.rsiPeriod})`}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                  indicatorConfig.showRsi
-                    ? 'border-violet-400/70 bg-violet-500/12 text-violet-800 dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-200'
-                    : 'border-slate-200/90 bg-white/80 text-slate-400 hover:text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/60 dark:text-slate-500 dark:hover:text-slate-300'
-                }`}
-              >
-                <span
-                  className="inline-block h-2 w-2 rounded-full"
-                  style={{
-                    backgroundColor: RSI_STYLE_META.color,
-                    opacity: indicatorConfig.showRsi ? 1 : 0.35,
-                  }}
-                />
-                <span>RSI {indicatorConfig.rsiPeriod}</span>
-              </button>
+              {/* RSI + Divergence Quick Toggle Chip */}
+              <div className="inline-flex items-center rounded-md border border-slate-200/90 bg-white/80 p-0.5 dark:border-slate-700/80 dark:bg-slate-800/60">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIndicatorConfig((prev) => ({ ...prev, showRsi: !prev.showRsi }))
+                  }
+                  title={`Relative Strength Index (RSI ${indicatorConfig.rsiPeriod})`}
+                  className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                    indicatorConfig.showRsi
+                      ? 'bg-violet-500/15 text-violet-800 dark:bg-violet-500/25 dark:text-violet-200'
+                      : 'text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300'
+                  }`}
+                >
+                  <span
+                    className="inline-block h-2 w-2 rounded-full"
+                    style={{
+                      backgroundColor: RSI_STYLE_META.color,
+                      opacity: indicatorConfig.showRsi ? 1 : 0.35,
+                    }}
+                  />
+                  <span>RSI {indicatorConfig.rsiPeriod}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIndicatorConfig((prev) => {
+                      const nextDiv = !prev.showRsiDivergence;
+                      return {
+                        ...prev,
+                        showRsi: nextDiv ? true : prev.showRsi,
+                        showRsiDivergence: nextDiv,
+                      };
+                    })
+                  }
+                  title={tr(
+                    'Garis Bullish & Bearish Divergence RSI (standar TradingView 5L/5R)',
+                    'RSI Bullish & Bearish Divergence lines (TradingView 5L/5R standard)'
+                  )}
+                  className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                    indicatorConfig.showRsi && indicatorConfig.showRsiDivergence
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                      : 'text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
+                  }`}
+                >
+                  Div
+                </button>
+              </div>
             </div>
 
             {/* Price Scale Mode Switch: Arithmetic vs Logarithmic */}
@@ -7535,6 +7620,47 @@ export const ChartView: React.FC<ChartViewProps> = ({
                       );
                     })}
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setIndicatorConfig((prev) => {
+                        const nextDiv = !prev.showRsiDivergence;
+                        return {
+                          ...prev,
+                          showRsi: nextDiv ? true : prev.showRsi,
+                          showRsiDivergence: nextDiv,
+                        };
+                      })
+                    }
+                    className="flex w-full items-center justify-between border-t border-violet-200/60 px-3.5 py-2 text-left transition-colors hover:bg-violet-100/40 dark:border-violet-800/40 dark:hover:bg-violet-900/20"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-slate-900 dark:text-white">
+                        {tr(
+                          'Deteksi Bullish & Bearish Divergence (5L/5R)',
+                          'Bullish & Bearish Divergence Overlay (5L/5R)'
+                        )}
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {tr(
+                          'Gambar garis hijau (Bull) & merah (Bear) otomatis di chart harga dan panel RSI ala TradingView',
+                          'Automatically plots TradingView-style Bull (green) & Bear (red) lines on both price and RSI panes'
+                        )}
+                      </p>
+                    </div>
+                    <div
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                        indicatorConfig.showRsi && indicatorConfig.showRsiDivergence
+                          ? 'border-emerald-600 bg-emerald-600 text-white'
+                          : 'border-slate-300 dark:border-slate-600'
+                      }`}
+                    >
+                      {indicatorConfig.showRsi && indicatorConfig.showRsiDivergence && (
+                        <Check className="h-3.5 w-3.5" />
+                      )}
+                    </div>
+                  </button>
                 </div>
               </div>
 

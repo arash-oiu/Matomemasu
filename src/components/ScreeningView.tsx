@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
   ArrowUpDown,
+  BellRing,
   CandlestickChart,
   ChevronDown,
   ChevronLeft,
@@ -45,6 +46,18 @@ export const THREE_MUSKETEERS_PERIODS: readonly ScreenerSmaPeriod[] = [60, 100, 
 export const CORE_SMA_COLUMNS: readonly ScreenerSmaPeriod[] = [3, 5, 10, 20, 60, 100, 200] as const;
 const PAGE_SIZE_OPTIONS = [20, 50, 100] as const;
 
+export interface ScreenerRsiDivergence {
+  type: 'bullish' | 'bearish';
+  startDate: string;
+  endDate: string;
+  startPrice: number;
+  endPrice: number;
+  startRsi: number;
+  endRsi: number;
+  barsAgo: number;
+  confirmedBarsAgo: number;
+}
+
 export interface ScreenerSmaSnapshot {
   ticker: string;
   price: number;
@@ -55,9 +68,23 @@ export interface ScreenerSmaSnapshot {
   barsCount: number;
   smas: Record<number, number | null>;
   prevSmas: Record<number, number | null>;
+  rsi14?: number | null;
+  prevRsi14?: number | null;
+  rsiDivergence?: ScreenerRsiDivergence | null;
   fetchedAt: string;
   source: 'live' | 'cache';
 }
+
+type RsiPresetMode =
+  | 'none'
+  | 'oversold'
+  | 'rebound'
+  | 'bullish'
+  | 'overbought'
+  | 'bull_div'
+  | 'bear_div'
+  | 'any_div'
+  | 'custom';
 
 type SmaOperand = { kind: 'price' } | { kind: 'sma'; period: ScreenerSmaPeriod };
 type SmaOperator = 'gte' | 'gt' | 'lte' | 'lt' | 'cross_up' | 'cross_down' | 'near';
@@ -86,6 +113,8 @@ type SortKey =
   | 'ticker'
   | 'priority'
   | 'price'
+  | 'rsi'
+  | 'divergence'
   | 'sma3'
   | 'sma5'
   | 'sma10'
@@ -331,6 +360,48 @@ function getMagnetFitScore(
   return metrics.withinCount * 10000 - metrics.avgAbsDistPct * 100;
 }
 
+function matchesRsiPreset(
+  snap: ScreenerSmaSnapshot | null,
+  mode: RsiPresetMode,
+  customMin: number,
+  customMax: number
+): boolean {
+  if (mode === 'none') return true;
+  if (!snap) return false;
+  if (mode === 'bull_div') return snap.rsiDivergence?.type === 'bullish';
+  if (mode === 'bear_div') return snap.rsiDivergence?.type === 'bearish';
+  if (mode === 'any_div') return Boolean(snap.rsiDivergence);
+
+  if (typeof snap.rsi14 !== 'number' || !Number.isFinite(snap.rsi14)) return false;
+  const rsi = snap.rsi14;
+  switch (mode) {
+    case 'oversold':
+      return rsi <= 30;
+    case 'rebound': {
+      const prev = snap.prevRsi14;
+      return typeof prev === 'number' && Number.isFinite(prev) && prev <= 30 && rsi > 30;
+    }
+    case 'bullish':
+      return rsi >= 50 && rsi <= 70;
+    case 'overbought':
+      return rsi >= 70;
+    case 'custom': {
+      const low = Math.min(customMin, customMax);
+      const high = Math.max(customMin, customMax);
+      return rsi >= low && rsi <= high;
+    }
+    default:
+      return true;
+  }
+}
+
+function getDivergenceSortScore(snap: ScreenerSmaSnapshot | null): number {
+  const div = snap?.rsiDivergence;
+  if (!div) return -1000;
+  const base = div.type === 'bullish' ? 2000 : 1000;
+  return base - div.confirmedBarsAgo * 10;
+}
+
 function formatPriceId(val: number | null): string {
   if (val === null || !Number.isFinite(val)) return '—';
   return `Rp ${Math.round(val).toLocaleString('id-ID')}`;
@@ -374,6 +445,10 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
   const [magnetPeriods, setMagnetPeriods] = useState<Record<SmaPeriod, boolean>>(
     DEFAULT_MAGNET_PERIODS
   );
+  const [rsiPreset, setRsiPreset] = useState<RsiPresetMode>('none');
+  const [rsiCustomMin, setRsiCustomMin] = useState<number>(35);
+  const [rsiCustomMax, setRsiCustomMax] = useState<number>(55);
+  const [rsiOptionsOpen, setRsiOptionsOpen] = useState(false);
   const [rules, setRules] = useState<SmaRule[]>([]);
   const [sortKey, setSortKey] = useState<SortKey>('priority');
   const [sortDir, setSortDir] = useState<SortDirection>('asc');
@@ -564,7 +639,11 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     const missing = universeTickersList.filter((t) => {
       const snap = snapshotsRef.current[t];
       if (!snap) return true;
-      return !Object.prototype.hasOwnProperty.call(snap.smas, 60);
+      return (
+        !Object.prototype.hasOwnProperty.call(snap.smas, 60) ||
+        !Object.prototype.hasOwnProperty.call(snap, 'rsi14') ||
+        !Object.prototype.hasOwnProperty.call(snap, 'rsiDivergence')
+      );
     });
     if (missing.length > 0) {
       void runSmaScan(missing, false);
@@ -653,6 +732,35 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     });
   };
 
+  const handleToggleRsiPreset = (mode: Exclude<RsiPresetMode, 'none'>) => {
+    setRsiPreset((prev) => {
+      const next: RsiPresetMode = prev === mode ? 'none' : mode;
+      if (next !== 'none') {
+        if (!fourHorsemenEnabled && !threeMusketeersEnabled && !smaMagnetEnabled) {
+          if (next === 'bull_div' || next === 'bear_div' || next === 'any_div') {
+            setSortKey('divergence');
+            setSortDir('desc');
+          } else {
+            setSortKey('rsi');
+            setSortDir(next === 'oversold' || next === 'rebound' ? 'asc' : 'desc');
+          }
+        }
+      } else if (sortKey === 'rsi' || sortKey === 'divergence') {
+        if (fourHorsemenEnabled || threeMusketeersEnabled) {
+          setSortKey('horsemen');
+          setSortDir('desc');
+        } else if (smaMagnetEnabled) {
+          setSortKey('magnet');
+          setSortDir('desc');
+        } else {
+          setSortKey('priority');
+          setSortDir('asc');
+        }
+      }
+      return next;
+    });
+  };
+
   const handleAddRule = () => {
     setRules((prev) => [
       ...prev,
@@ -693,18 +801,38 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     let loaded = 0;
     let horsemenCount = 0;
     let musketeersCount = 0;
+    const bullDivTickers: Array<{ ticker: string; div: ScreenerRsiDivergence }> = [];
+    const bearDivTickers: Array<{ ticker: string; div: ScreenerRsiDivergence }> = [];
     for (const meta of universeTickersMeta) {
       const snap = snapshotsByTicker[meta.ticker];
       if (!snap) continue;
       loaded += 1;
       if (matchesFourHorsemen(snap)) horsemenCount += 1;
       if (matchesThreeMusketeers(snap)) musketeersCount += 1;
+      if (snap.rsiDivergence?.type === 'bullish') {
+        bullDivTickers.push({ ticker: meta.ticker, div: snap.rsiDivergence });
+      } else if (snap.rsiDivergence?.type === 'bearish') {
+        bearDivTickers.push({ ticker: meta.ticker, div: snap.rsiDivergence });
+      }
     }
+    const sortDivList = (
+      a: { ticker: string; div: ScreenerRsiDivergence },
+      b: { ticker: string; div: ScreenerRsiDivergence }
+    ) => {
+      if (a.div.confirmedBarsAgo !== b.div.confirmedBarsAgo) {
+        return a.div.confirmedBarsAgo - b.div.confirmedBarsAgo;
+      }
+      return a.ticker.localeCompare(b.ticker);
+    };
+    bullDivTickers.sort(sortDivList);
+    bearDivTickers.sort(sortDivList);
     return {
       totalScope: universeTickersMeta.length,
       loaded,
       horsemenCount,
       musketeersCount,
+      bullDivTickers,
+      bearDivTickers,
     };
   }, [universeTickersMeta, snapshotsByTicker]);
 
@@ -734,6 +862,9 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
           smaMagnetEnabled &&
           !getMagnetMetrics(snap, magnetTolerancePct, magnetPeriods).matched
         ) {
+          return false;
+        }
+        if (rsiPreset !== 'none' && !matchesRsiPreset(snap, rsiPreset, rsiCustomMin, rsiCustomMax)) {
           return false;
         }
         if (rules.length > 0) {
@@ -779,6 +910,28 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
         }
         case 'price':
           return ((a.snap?.price ?? -1) - (b.snap?.price ?? -1)) * dir;
+        case 'rsi': {
+          const ra =
+            typeof a.snap?.rsi14 === 'number'
+              ? a.snap.rsi14
+              : sortDir === 'asc'
+                ? 999
+                : -999;
+          const rb =
+            typeof b.snap?.rsi14 === 'number'
+              ? b.snap.rsi14
+              : sortDir === 'asc'
+                ? 999
+                : -999;
+          if (ra !== rb) return (ra - rb) * dir;
+          return getPriorityOrder(a.meta.priority) - getPriorityOrder(b.meta.priority);
+        }
+        case 'divergence': {
+          const sa = getDivergenceSortScore(a.snap);
+          const sb = getDivergenceSortScore(b.snap);
+          if (sa !== sb) return (sa - sb) * dir;
+          return getPriorityOrder(a.meta.priority) - getPriorityOrder(b.meta.priority);
+        }
         case 'sma3': {
           const da = a.snap ? getSmaDistancePct(a.snap.price, a.snap.smas[3] ?? null) ?? -999 : -999;
           const db = b.snap ? getSmaDistancePct(b.snap.price, b.snap.smas[3] ?? null) ?? -999 : -999;
@@ -830,6 +983,9 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     smaMagnetEnabled,
     magnetTolerancePct,
     magnetPeriods,
+    rsiPreset,
+    rsiCustomMin,
+    rsiCustomMax,
     rules,
     sortKey,
     sortDir,
@@ -846,6 +1002,9 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     smaMagnetEnabled,
     magnetTolerancePct,
     magnetPeriods,
+    rsiPreset,
+    rsiCustomMin,
+    rsiCustomMax,
     rules,
     sortKey,
     sortDir,
@@ -1009,9 +1168,55 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     fourHorsemenEnabled ||
     threeMusketeersEnabled ||
     smaMagnetEnabled ||
+    rsiPreset !== 'none' ||
     rules.length > 0 ||
     priorityFilter !== 'ALL' ||
     searchQuery.trim() !== '';
+
+  const activeRsiSummaryLabel = (() => {
+    switch (rsiPreset) {
+      case 'oversold':
+        return 'Oversold (≤ 30)';
+      case 'rebound':
+        return tr('Rebound (Cross ↗ 30)', 'Rebound (Cross ↗ 30)');
+      case 'bullish':
+        return 'Bullish Momentum (50–70)';
+      case 'overbought':
+        return 'Overbought (≥ 70)';
+      case 'bull_div':
+        return 'Bullish Divergence';
+      case 'bear_div':
+        return 'Bearish Divergence';
+      case 'any_div':
+        return tr('Semua Divergence', 'All Divergences');
+      case 'custom': {
+        const low = Math.min(rsiCustomMin, rsiCustomMax);
+        const high = Math.max(rsiCustomMin, rsiCustomMax);
+        return `Custom (${low}–${high})`;
+      }
+      default:
+        return null;
+    }
+  })();
+
+  const handleResetAllFilters = () => {
+    setFourHorsemenEnabled(false);
+    setThreeMusketeersEnabled(false);
+    setSmaMagnetEnabled(false);
+    setRsiPreset('none');
+    setRules([]);
+    setPriorityFilter('ALL');
+    setSearchQuery('');
+    if (
+      sortKey === 'horsemen' ||
+      sortKey === 'magnet' ||
+      sortKey === 'rsi' ||
+      sortKey === 'divergence'
+    ) {
+      setSortKey('priority');
+      setSortDir('asc');
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -1021,13 +1226,13 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-5 w-5 text-[#5B21B6] dark:text-violet-400" />
             <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              {tr('Screening SMA Stockverse', 'Stockverse SMA Screening')}
+              {tr('Screening SMA & RSI Stockverse', 'Stockverse SMA & RSI Screening')}
             </h1>
           </div>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             {tr(
-              "Pantau SMA 3, 5, 10, 20, 60, 100, dan 200 untuk emiten pilihan di Stockverse JCI'S Anda.",
-              "Track SMA 3, 5, 10, 20, 60, 100, and 200 across your JCI'S Stockverse watchlist."
+              "Pantau SMA 3, 5, 10, 20, 60, 100, 200 dan RSI 14 untuk emiten pilihan di Stockverse JCI'S Anda.",
+              "Track SMA 3, 5, 10, 20, 60, 100, 200 and RSI 14 across your JCI'S Stockverse watchlist."
             )}
           </p>
         </div>
@@ -1244,18 +1449,7 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                   {hasActiveFilters && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setFourHorsemenEnabled(false);
-                        setThreeMusketeersEnabled(false);
-                        setSmaMagnetEnabled(false);
-                        setRules([]);
-                        setPriorityFilter('ALL');
-                        setSearchQuery('');
-                        if (sortKey === 'horsemen' || sortKey === 'magnet') {
-                          setSortKey('priority');
-                          setSortDir('asc');
-                        }
-                      }}
+                      onClick={handleResetAllFilters}
                       className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 px-2.5 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                     >
                       <RotateCcw className="h-3 w-3" />
@@ -1524,6 +1718,419 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                   </div>
                 )}
               </div>
+
+              {/* RSI (14) Preset Box with Option Icon */}
+              <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/75 dark:border-slate-800 dark:bg-slate-800/40">
+                <button
+                  type="button"
+                  onClick={() => setRsiOptionsOpen((prev) => !prev)}
+                  aria-expanded={rsiOptionsOpen}
+                  aria-label={tr('Buka opsi preset RSI', 'Toggle RSI preset options')}
+                  className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-slate-100/70 dark:hover:bg-slate-800/70"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                      RSI
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      (14)
+                    </span>
+                    {activeRsiSummaryLabel && (
+                      <span className="truncate font-mono text-[11px] font-semibold text-[#5B21B6] dark:text-violet-300">
+                        · {activeRsiSummaryLabel} {tr('aktif', 'active')}
+                      </span>
+                    )}
+                  </div>
+
+                  <span
+                    className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
+                      rsiOptionsOpen
+                        ? 'border-[#5B21B6]/40 bg-[#5B21B6]/10 text-[#5B21B6] dark:border-violet-400/50 dark:bg-violet-400/15 dark:text-violet-300'
+                        : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                    }`}
+                  >
+                    <Settings2 className="h-3.5 w-3.5" />
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform duration-150 ${
+                        rsiOptionsOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
+                </button>
+
+                {rsiOptionsOpen && (
+                  <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-slate-700/80 dark:border-slate-700/80">
+                    {/* RSI Option 1: Oversold */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Oversold
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                            · RSI 14 ≤ 30
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Saring emiten di zona jenuh jual (oversold) untuk mencari kandidat buy on weakness.',
+                            'Filter stocks in the oversold zone to spot buy-on-weakness candidates.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'oversold'}
+                        aria-label="Toggle RSI Oversold screening"
+                        onClick={() => handleToggleRsiPreset('oversold')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'oversold'
+                            ? 'border-[#5B21B6] bg-[#5B21B6] dark:border-violet-500 dark:bg-violet-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'oversold' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 2: Rebound Cross Above 30 */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Rebound
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                            · RSI 14 Cross ↗ 30
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Emiten yang RSI 14-nya baru keluar memotong ke atas level 30 dari area oversold.',
+                            'Stocks whose RSI 14 just crossed above 30 out of the oversold zone.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'rebound'}
+                        aria-label="Toggle RSI Rebound screening"
+                        onClick={() => handleToggleRsiPreset('rebound')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'rebound'
+                            ? 'border-[#5B21B6] bg-[#5B21B6] dark:border-violet-500 dark:bg-violet-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'rebound' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 3: Bullish Momentum (Sweet Spot 50-70) */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Bullish Momentum
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-[#5B21B6] dark:text-violet-300">
+                            · RSI 14: 50 – 70
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Zona momentum bullish sehat dan belum jenuh beli — cocok digabung dengan 4Horsemen atau 3Musketeer.',
+                            'Healthy bullish momentum zone before overbought — pairs well with 4Horsemen or 3Musketeer.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'bullish'}
+                        aria-label="Toggle RSI Bullish Momentum screening"
+                        onClick={() => handleToggleRsiPreset('bullish')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'bullish'
+                            ? 'border-[#5B21B6] bg-[#5B21B6] dark:border-violet-500 dark:bg-violet-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'bullish' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 4: Overbought */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Overbought
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                            · RSI 14 ≥ 70
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Pantau emiten dengan momentum ekstrem di zona jenuh beli untuk evaluasi take profit atau potensi pullback.',
+                            'Spot strongly extended stocks in the overbought zone to review take-profit or pullback risk.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'overbought'}
+                        aria-label="Toggle RSI Overbought screening"
+                        onClick={() => handleToggleRsiPreset('overbought')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'overbought'
+                            ? 'border-[#5B21B6] bg-[#5B21B6] dark:border-violet-500 dark:bg-violet-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'overbought' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 5: Regular Bullish Divergence */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Bullish Divergence
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                            · Harga LL · RSI HL (5L/5R)
+                          </span>
+                          {summaryStats.bullDivTickers.length > 0 && (
+                            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                              {summaryStats.bullDivTickers.length} {tr('emiten', 'stocks')}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Harga membentuk Lower Low tetapi RSI 14 membentuk Higher Low (standar TradingView 5L/5R) — indikasi potensi reversal naik.',
+                            'Price forms a Lower Low while RSI 14 forms a Higher Low (TradingView 5L/5R standard) — potential bullish reversal.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'bull_div'}
+                        aria-label="Toggle RSI Bullish Divergence screening"
+                        onClick={() => handleToggleRsiPreset('bull_div')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'bull_div'
+                            ? 'border-emerald-600 bg-emerald-600 dark:border-emerald-500 dark:bg-emerald-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'bull_div' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 6: Regular Bearish Divergence */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Bearish Divergence
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                            · Harga HH · RSI LH (5L/5R)
+                          </span>
+                          {summaryStats.bearDivTickers.length > 0 && (
+                            <span className="rounded bg-rose-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-700 dark:text-rose-300">
+                              {summaryStats.bearDivTickers.length} {tr('emiten', 'stocks')}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Harga membentuk Higher High tetapi RSI 14 membentuk Lower High (standar TradingView 5L/5R) — peringatan pelemahan tren.',
+                            'Price forms a Higher High while RSI 14 forms a Lower High (TradingView 5L/5R standard) — bearish exhaustion warning.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'bear_div'}
+                        aria-label="Toggle RSI Bearish Divergence screening"
+                        onClick={() => handleToggleRsiPreset('bear_div')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'bear_div'
+                            ? 'border-rose-600 bg-rose-600 dark:border-rose-500 dark:bg-rose-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'bear_div' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 7: All Divergences */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            {tr('Semua RSI Divergence', 'All RSI Divergences')}
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-[#5B21B6] dark:text-violet-300">
+                            · Bullish / Bearish (5L/5R)
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Tampilkan semua emiten yang sedang memiliki sinyal RSI Bullish maupun Bearish Divergence terbaru.',
+                            'Show all stocks currently exhibiting either a fresh Bullish or Bearish RSI Divergence.'
+                          )}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'any_div'}
+                        aria-label="Toggle All RSI Divergences screening"
+                        onClick={() => handleToggleRsiPreset('any_div')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'any_div'
+                            ? 'border-[#5B21B6] bg-[#5B21B6] dark:border-violet-500 dark:bg-violet-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'any_div' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* RSI Option 8: Custom Range */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">
+                            RSI Custom Range
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            · {Math.min(rsiCustomMin, rsiCustomMax)} – {Math.max(rsiCustomMin, rsiCustomMax)}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {tr(
+                            'Atur batas bawah dan atas RSI 14 sesuai gaya trading Anda (misal 35–45 untuk pullback).',
+                            'Define your own min and max RSI 14 band (e.g. 35–45 for pullback entries).'
+                          )}
+                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 dark:border-slate-700 dark:bg-slate-900">
+                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              Min
+                            </span>
+                            <input
+                              type="number"
+                              aria-label={tr('Batas bawah RSI 14', 'RSI 14 minimum')}
+                              min={0}
+                              max={100}
+                              step={1}
+                              value={rsiCustomMin}
+                              onChange={(e) => {
+                                const parsed = Number(e.target.value);
+                                setRsiCustomMin(
+                                  Number.isFinite(parsed)
+                                    ? Math.min(100, Math.max(0, Math.round(parsed)))
+                                    : 0
+                                );
+                              }}
+                              className="h-6 w-12 bg-transparent text-right font-mono text-[11px] font-semibold text-slate-900 focus:outline-none dark:text-white"
+                            />
+                          </div>
+                          <span className="font-mono text-[11px] text-slate-400">–</span>
+                          <div className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 dark:border-slate-700 dark:bg-slate-900">
+                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              Max
+                            </span>
+                            <input
+                              type="number"
+                              aria-label={tr('Batas atas RSI 14', 'RSI 14 maximum')}
+                              min={0}
+                              max={100}
+                              step={1}
+                              value={rsiCustomMax}
+                              onChange={(e) => {
+                                const parsed = Number(e.target.value);
+                                setRsiCustomMax(
+                                  Number.isFinite(parsed)
+                                    ? Math.min(100, Math.max(0, Math.round(parsed)))
+                                    : 100
+                                );
+                              }}
+                              className="h-6 w-12 bg-transparent text-right font-mono text-[11px] font-semibold text-slate-900 focus:outline-none dark:text-white"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rsiPreset === 'custom'}
+                        aria-label="Toggle RSI Custom Range screening"
+                        onClick={() => handleToggleRsiPreset('custom')}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B21B6]/35 ${
+                          rsiPreset === 'custom'
+                            ? 'border-[#5B21B6] bg-[#5B21B6] dark:border-violet-500 dark:bg-violet-500'
+                            : 'border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                            rsiPreset === 'custom' ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Optional Custom Combinable SMA Rules */}
@@ -1678,6 +2285,137 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
             </div>
           )}
 
+          {/* RSI Divergence Alert Banner */}
+          {(summaryStats.bullDivTickers.length > 0 || summaryStats.bearDivTickers.length > 0) && (
+            <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B21B6]/10 text-[#5B21B6] dark:bg-violet-500/20 dark:text-violet-300">
+                    <BellRing className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">
+                        {tr('Alert RSI (14) Divergence Terdeteksi', 'RSI (14) Divergence Alert')}
+                      </span>
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        · TradingView 5L/5R
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {tr(
+                        'Klik kode emiten untuk langsung melihat garis divergence pada chart, atau filter tabel di sebelah kanan.',
+                        'Click any ticker to inspect divergence lines on the chart, or quick-filter the table on the right.'
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {summaryStats.bullDivTickers.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleToggleRsiPreset('bull_div')}
+                      className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-semibold transition-colors ${
+                        rsiPreset === 'bull_div'
+                          ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500'
+                          : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70'
+                      }`}
+                    >
+                      <TrendingUp className="h-3 w-3" />
+                      <span>
+                        {summaryStats.bullDivTickers.length} Bullish
+                      </span>
+                    </button>
+                  )}
+                  {summaryStats.bearDivTickers.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleToggleRsiPreset('bear_div')}
+                      className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-semibold transition-colors ${
+                        rsiPreset === 'bear_div'
+                          ? 'border-rose-600 bg-rose-600 text-white dark:border-rose-500 dark:bg-rose-500'
+                          : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70'
+                      }`}
+                    >
+                      <TrendingDown className="h-3 w-3" />
+                      <span>
+                        {summaryStats.bearDivTickers.length} Bearish
+                      </span>
+                    </button>
+                  )}
+                  {(rsiPreset === 'bull_div' ||
+                    rsiPreset === 'bear_div' ||
+                    rsiPreset === 'any_div') && (
+                    <button
+                      type="button"
+                      onClick={() => setRsiPreset('none')}
+                      className="inline-flex h-7 items-center rounded-md border border-slate-200 bg-slate-50 px-2 text-[11px] font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                    >
+                      {tr('Tampilkan Semua', 'Show All')}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                {summaryStats.bullDivTickers.slice(0, 10).map(({ ticker, div }) => (
+                  <button
+                    key={`bull-alert-${ticker}`}
+                    type="button"
+                    onClick={() => onOpenChart(ticker)}
+                    title={`Bullish Divergence (${div.startDate} → ${div.endDate}) · Harga ${formatPriceId(div.startPrice)} → ${formatPriceId(div.endPrice)} · RSI ${div.startRsi.toFixed(1)} → ${div.endRsi.toFixed(1)}`}
+                    className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 transition-colors hover:border-emerald-400 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+                  >
+                    <TrendingUp className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                    <span>{ticker}</span>
+                    <span className="text-[10px] font-normal text-emerald-700/80 dark:text-emerald-400/80">
+                      {div.confirmedBarsAgo === 0
+                        ? tr('Baru', 'New')
+                        : `${div.confirmedBarsAgo}h`}
+                    </span>
+                  </button>
+                ))}
+                {summaryStats.bullDivTickers.length > 10 && (
+                  <button
+                    type="button"
+                    onClick={() => handleToggleRsiPreset('bull_div')}
+                    className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                  >
+                    +{summaryStats.bullDivTickers.length - 10} Bullish
+                  </button>
+                )}
+
+                {summaryStats.bearDivTickers.slice(0, 10).map(({ ticker, div }) => (
+                  <button
+                    key={`bear-alert-${ticker}`}
+                    type="button"
+                    onClick={() => onOpenChart(ticker)}
+                    title={`Bearish Divergence (${div.startDate} → ${div.endDate}) · Harga ${formatPriceId(div.startPrice)} → ${formatPriceId(div.endPrice)} · RSI ${div.startRsi.toFixed(1)} → ${div.endRsi.toFixed(1)}`}
+                    className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-800 transition-colors hover:border-rose-400 hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70"
+                  >
+                    <TrendingDown className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+                    <span>{ticker}</span>
+                    <span className="text-[10px] font-normal text-rose-700/80 dark:text-rose-400/80">
+                      {div.confirmedBarsAgo === 0
+                        ? tr('Baru', 'New')
+                        : `${div.confirmedBarsAgo}h`}
+                    </span>
+                  </button>
+                ))}
+                {summaryStats.bearDivTickers.length > 10 && (
+                  <button
+                    type="button"
+                    onClick={() => handleToggleRsiPreset('bear_div')}
+                    className="rounded-md bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-700 hover:bg-rose-500/20 dark:text-rose-300"
+                  >
+                    +{summaryStats.bearDivTickers.length - 10} Bearish
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Results Table */}
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
@@ -1734,7 +2472,7 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1040px] border-collapse text-left">
+              <table className="w-full min-w-[1240px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
                     <th className="px-4 py-3">
@@ -1754,6 +2492,26 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                         className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white"
                       >
                         <span>{tr('Harga', 'Price')}</span>
+                        <ArrowUpDown className="h-3 w-3" />
+                      </button>
+                    </th>
+                    <th className="px-3 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => toggleSort('rsi')}
+                        className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <span>RSI 14</span>
+                        <ArrowUpDown className="h-3 w-3" />
+                      </button>
+                    </th>
+                    <th className="px-3 py-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleSort('divergence')}
+                        className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <span>Divergence</span>
                         <ArrowUpDown className="h-3 w-3" />
                       </button>
                     </th>
@@ -1829,6 +2587,12 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                           <td className="px-3 py-3.5 text-right">
                             <div className="ml-auto h-3.5 w-16 rounded bg-slate-200 dark:bg-slate-800" />
                           </td>
+                          <td className="px-3 py-3.5 text-right">
+                            <div className="ml-auto h-3.5 w-12 rounded bg-slate-200 dark:bg-slate-800" />
+                          </td>
+                          <td className="px-3 py-3.5">
+                            <div className="h-5 w-20 rounded bg-slate-200 dark:bg-slate-800" />
+                          </td>
                           {CORE_SMA_COLUMNS.map((period) => (
                             <td key={period} className="px-3 py-3.5 text-right">
                               <div className="ml-auto h-3.5 w-14 rounded bg-slate-200 dark:bg-slate-800" />
@@ -1857,7 +2621,7 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                     <tr>
                       <td
                         colSpan={
-                          4 +
+                          6 +
                           CORE_SMA_COLUMNS.length +
                           extraRulePeriods.length +
                           (fourHorsemenEnabled || threeMusketeersEnabled || smaMagnetEnabled ? 1 : 0)
@@ -1872,25 +2636,14 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                         </p>
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                           {tr(
-                            'Coba matikan switch opsi SMA, ubah filter prioritas, atau perluas kategori Stockverse.',
-                            'Try toggling off SMA preset switches, adjusting priority filter, or expanding Stockverse scope.'
+                            'Coba matikan switch preset SMA/RSI, ubah filter prioritas, atau perluas kategori Stockverse.',
+                            'Try toggling off SMA/RSI preset switches, adjusting priority filter, or expanding Stockverse scope.'
                           )}
                         </p>
                         {hasActiveFilters && (
                           <button
                             type="button"
-                            onClick={() => {
-                              setFourHorsemenEnabled(false);
-                              setThreeMusketeersEnabled(false);
-                              setSmaMagnetEnabled(false);
-                              setRules([]);
-                              setPriorityFilter('ALL');
-                              setSearchQuery('');
-                              if (sortKey === 'horsemen' || sortKey === 'magnet') {
-                                setSortKey('priority');
-                                setSortDir('asc');
-                              }
-                            }}
+                            onClick={handleResetAllFilters}
                             className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                           >
                             <RotateCcw className="h-3.5 w-3.5" />
@@ -1955,6 +2708,114 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                               </div>
                             ) : (
                               <span className="text-slate-400">—</span>
+                            )}
+                          </td>
+
+                          <td className="px-3 py-3 text-right font-mono tabular-nums">
+                            {typeof snap?.rsi14 === 'number' && Number.isFinite(snap.rsi14) ? (
+                              (() => {
+                                const rsiVal = snap.rsi14;
+                                const prevRsiVal = snap.prevRsi14;
+                                const delta =
+                                  typeof prevRsiVal === 'number' && Number.isFinite(prevRsiVal)
+                                    ? Number((rsiVal - prevRsiVal).toFixed(1))
+                                    : null;
+                                const isCrossUp30 =
+                                  typeof prevRsiVal === 'number' &&
+                                  Number.isFinite(prevRsiVal) &&
+                                  prevRsiVal <= 30 &&
+                                  rsiVal > 30;
+                                const valueCls =
+                                  rsiVal <= 30
+                                    ? 'text-emerald-600 dark:text-emerald-400'
+                                    : rsiVal >= 70
+                                      ? 'text-rose-600 dark:text-rose-400'
+                                      : rsiVal >= 50
+                                        ? 'text-[#5B21B6] dark:text-violet-300'
+                                        : 'text-slate-700 dark:text-slate-200';
+                                return (
+                                  <div>
+                                    <div className={`font-semibold ${valueCls}`}>
+                                      {rsiVal.toFixed(1)}
+                                    </div>
+                                    <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                                      {isCrossUp30 ? (
+                                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                                          ↗ Cross 30
+                                        </span>
+                                      ) : rsiVal <= 30 ? (
+                                        <span className="text-emerald-600/90 dark:text-emerald-400/90">
+                                          Oversold
+                                        </span>
+                                      ) : rsiVal >= 70 ? (
+                                        <span className="text-rose-600/90 dark:text-rose-400/90">
+                                          Overbought
+                                        </span>
+                                      ) : delta !== null ? (
+                                        <span
+                                          className={
+                                            delta > 0
+                                              ? 'text-emerald-600 dark:text-emerald-400'
+                                              : delta < 0
+                                                ? 'text-rose-600 dark:text-rose-400'
+                                                : 'text-slate-400'
+                                          }
+                                        >
+                                          {delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)}
+                                        </span>
+                                      ) : (
+                                        '—'
+                                      )}
+                                    </div>
+                                  </div>
+                                );
+                              })()
+                            ) : (
+                              <span className="text-slate-400">—</span>
+                            )}
+                          </td>
+
+                          <td className="px-3 py-3">
+                            {snap?.rsiDivergence ? (
+                              (() => {
+                                const div = snap.rsiDivergence;
+                                const isBull = div.type === 'bullish';
+                                const freshness =
+                                  div.confirmedBarsAgo === 0
+                                    ? tr('Hari ini', 'Today')
+                                    : tr(
+                                        `${div.confirmedBarsAgo}h lalu`,
+                                        `${div.confirmedBarsAgo}d ago`
+                                      );
+                                return (
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpenChart(meta.ticker)}
+                                    title={`${isBull ? 'Regular Bullish Divergence' : 'Regular Bearish Divergence'} (${div.startDate} → ${div.endDate}) · Harga ${formatPriceId(div.startPrice)} → ${formatPriceId(div.endPrice)} · RSI ${div.startRsi.toFixed(1)} → ${div.endRsi.toFixed(1)}`}
+                                    className="group text-left"
+                                  >
+                                    <span
+                                      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
+                                        isBull
+                                          ? 'bg-emerald-500/14 text-emerald-700 group-hover:bg-emerald-500/22 dark:text-emerald-300'
+                                          : 'bg-rose-500/14 text-rose-700 group-hover:bg-rose-500/22 dark:text-rose-300'
+                                      }`}
+                                    >
+                                      {isBull ? (
+                                        <TrendingUp className="h-3 w-3" />
+                                      ) : (
+                                        <TrendingDown className="h-3 w-3" />
+                                      )}
+                                      <span>{isBull ? 'Bullish Div' : 'Bearish Div'}</span>
+                                    </span>
+                                    <div className="mt-0.5 font-mono text-[10px] text-slate-500 whitespace-nowrap dark:text-slate-400">
+                                      {isBull ? 'LL / HL' : 'HH / LH'} · {freshness}
+                                    </div>
+                                  </button>
+                                );
+                              })()
+                            ) : (
+                              <span className="font-mono text-slate-400">—</span>
                             )}
                           </td>
 

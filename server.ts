@@ -1220,6 +1220,25 @@ async function startServer() {
   const MAX_SCREENER_TICKERS = 120;
   const SCREENER_CONCURRENCY = 6;
 
+  interface ScreenerRsiDivergence {
+    type: 'bullish' | 'bearish';
+    startDate: string;
+    endDate: string;
+    startPrice: number;
+    endPrice: number;
+    startRsi: number;
+    endRsi: number;
+    barsAgo: number;
+    confirmedBarsAgo: number;
+  }
+
+  interface ScreenerDailyBar {
+    wibDate: string;
+    high: number;
+    low: number;
+    close: number;
+  }
+
   interface ScreenerSmaSnapshot {
     ticker: string;
     price: number;
@@ -1230,6 +1249,9 @@ async function startServer() {
     barsCount: number;
     smas: Record<number, number | null>;
     prevSmas: Record<number, number | null>;
+    rsi14: number | null;
+    prevRsi14: number | null;
+    rsiDivergence: ScreenerRsiDivergence | null;
     fetchedAt: string;
     source: 'live' | 'cache';
   }
@@ -1248,19 +1270,162 @@ async function startServer() {
     return Number((sum / period).toFixed(2));
   }
 
+  // Wilder's Smoothed RSI series aligned 1:1 with closes (identical to src/utils/chartIndicators.ts)
+  function computeWilderRsiValues(values: number[], period = 14): Array<number | null> {
+    const n = values.length;
+    const out: Array<number | null> = new Array(n).fill(null);
+    if (n <= period || period < 2) return out;
+
+    let gainSum = 0;
+    let lossSum = 0;
+    for (let i = 1; i <= period; i += 1) {
+      const diff = values[i] - values[i - 1];
+      if (diff >= 0) gainSum += diff;
+      else lossSum += -diff;
+    }
+
+    let avgGain = gainSum / period;
+    let avgLoss = lossSum / period;
+
+    const toRsi = (g: number, l: number) => {
+      if (l === 0) return g === 0 ? 50 : 100;
+      const rs = g / l;
+      return Number((100 - 100 / (1 + rs)).toFixed(2));
+    };
+
+    out[period] = toRsi(avgGain, avgLoss);
+
+    for (let i = period + 1; i < n; i += 1) {
+      const diff = values[i] - values[i - 1];
+      const gain = diff > 0 ? diff : 0;
+      const loss = diff < 0 ? -diff : 0;
+      avgGain = (avgGain * (period - 1) + gain) / period;
+      avgLoss = (avgLoss * (period - 1) + loss) / period;
+      out[i] = toRsi(avgGain, avgLoss);
+    }
+
+    return out;
+  }
+
+  // TradingView-standard Regular Bullish & Bearish RSI(14) Divergence detector (5L/5R pivots, 5..60 bar span)
+  function detectLatestScreenerRsiDivergence(
+    bars: ScreenerDailyBar[],
+    rsiValues: Array<number | null>,
+    maxConfirmedBarsAgo = 15
+  ): ScreenerRsiDivergence | null {
+    const pivotLeft = 5;
+    const pivotRight = 5;
+    const rangeLower = 5;
+    const rangeUpper = 60;
+    const n = bars.length;
+    if (n < 14 + pivotLeft + pivotRight + rangeLower + 2) return null;
+
+    let lastPivotLowIdx: number | null = null;
+    let lastPivotHighIdx: number | null = null;
+    let latest: (ScreenerRsiDivergence & { endIndex: number }) | null = null;
+
+    for (let i = pivotLeft; i <= n - 1 - pivotRight; i += 1) {
+      const val = rsiValues[i];
+      if (val === null) continue;
+
+      let isPivotLow = true;
+      for (let k = i - pivotLeft; k <= i + pivotRight; k += 1) {
+        if (k === i) continue;
+        const neighbor = rsiValues[k];
+        if (neighbor === null || (k < i ? val > neighbor : val >= neighbor)) {
+          isPivotLow = false;
+          break;
+        }
+      }
+
+      if (isPivotLow) {
+        if (lastPivotLowIdx !== null) {
+          const dist = i - lastPivotLowIdx;
+          if (dist >= rangeLower && dist <= rangeUpper) {
+            const prevRsi = rsiValues[lastPivotLowIdx]!;
+            const prevLow = bars[lastPivotLowIdx].low;
+            const currLow = bars[i].low;
+            const confirmedBarsAgo = n - 1 - (i + pivotRight);
+            if (currLow < prevLow && val > prevRsi && confirmedBarsAgo <= maxConfirmedBarsAgo) {
+              if (!latest || i >= latest.endIndex) {
+                latest = {
+                  type: 'bullish',
+                  startDate: bars[lastPivotLowIdx].wibDate,
+                  endDate: bars[i].wibDate,
+                  startPrice: prevLow,
+                  endPrice: currLow,
+                  startRsi: prevRsi,
+                  endRsi: val,
+                  barsAgo: n - 1 - i,
+                  confirmedBarsAgo,
+                  endIndex: i,
+                };
+              }
+            }
+          }
+        }
+        lastPivotLowIdx = i;
+      }
+
+      let isPivotHigh = true;
+      for (let k = i - pivotLeft; k <= i + pivotRight; k += 1) {
+        if (k === i) continue;
+        const neighbor = rsiValues[k];
+        if (neighbor === null || (k < i ? val < neighbor : val <= neighbor)) {
+          isPivotHigh = false;
+          break;
+        }
+      }
+
+      if (isPivotHigh) {
+        if (lastPivotHighIdx !== null) {
+          const dist = i - lastPivotHighIdx;
+          if (dist >= rangeLower && dist <= rangeUpper) {
+            const prevRsi = rsiValues[lastPivotHighIdx]!;
+            const prevHigh = bars[lastPivotHighIdx].high;
+            const currHigh = bars[i].high;
+            const confirmedBarsAgo = n - 1 - (i + pivotRight);
+            if (currHigh > prevHigh && val < prevRsi && confirmedBarsAgo <= maxConfirmedBarsAgo) {
+              if (!latest || i >= latest.endIndex) {
+                latest = {
+                  type: 'bearish',
+                  startDate: bars[lastPivotHighIdx].wibDate,
+                  endDate: bars[i].wibDate,
+                  startPrice: prevHigh,
+                  endPrice: currHigh,
+                  startRsi: prevRsi,
+                  endRsi: val,
+                  barsAgo: n - 1 - i,
+                  confirmedBarsAgo,
+                  endIndex: i,
+                };
+              }
+            }
+          }
+        }
+        lastPivotHighIdx = i;
+      }
+    }
+
+    if (!latest) return null;
+    const { endIndex: _omit, ...signal } = latest;
+    return signal;
+  }
+
   function buildScreenerSnapshotFromSeries(
     ticker: string,
-    closes: number[],
+    bars: ScreenerDailyBar[],
     price: number,
     prevClose: number,
     wibDate: string,
     fetchedAt: string,
     source: 'live' | 'cache'
   ): ScreenerSmaSnapshot | null {
-    if (closes.length === 0 || !Number.isFinite(price) || price <= 0) {
+    if (bars.length === 0 || !Number.isFinite(price) || price <= 0) {
       return null;
     }
 
+    const closes = bars.map((b) => b.close);
     const smas: Record<number, number | null> = {};
     const prevSmas: Record<number, number | null> = {};
     const total = closes.length;
@@ -1268,6 +1433,11 @@ async function startServer() {
       smas[period] = computeSmaSliceAverage(closes, total, period);
       prevSmas[period] = computeSmaSliceAverage(closes, total - 1, period);
     }
+
+    const rsiValues = computeWilderRsiValues(closes, 14);
+    const rsi14 = total >= 1 ? rsiValues[total - 1] : null;
+    const prevRsi14 = total >= 2 ? rsiValues[total - 2] : null;
+    const rsiDivergence = detectLatestScreenerRsiDivergence(bars, rsiValues, 15);
 
     const safePrevClose = prevClose > 0 ? prevClose : price;
     const changePct =
@@ -1283,6 +1453,9 @@ async function startServer() {
       barsCount: total,
       smas,
       prevSmas,
+      rsi14,
+      prevRsi14,
+      rsiDivergence,
       fetchedAt,
       source,
     };
@@ -1315,10 +1488,15 @@ async function startServer() {
         cachedDailyChart.payload.candles.length > 0
       ) {
         const candles = cachedDailyChart.payload.candles;
-        const closes = candles.map((c) => c.close);
+        const bars: ScreenerDailyBar[] = candles.map((c) => ({
+          wibDate: c.wibDate,
+          high: c.high,
+          low: c.low,
+          close: c.close,
+        }));
         const snap = buildScreenerSnapshotFromSeries(
           ticker,
-          closes,
+          bars,
           cachedDailyChart.payload.meta.price,
           cachedDailyChart.payload.meta.prevClose,
           candles[candles.length - 1].wibDate,
@@ -1336,7 +1514,7 @@ async function startServer() {
       }
     }
 
-    // Hardcoded host & validated 4-letter ticker prevents SSRF/path injection; 2y daily warms SMA 200 cleanly
+    // Hardcoded host & validated 4-letter ticker prevents SSRF/path injection; 2y daily warms SMA 200 & RSI pivots cleanly
     const urls = [
       `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}.JK?interval=1d&range=2y`,
       `https://query2.finance.yahoo.com/v8/finance/chart/${ticker}.JK?interval=1d&range=2y`,
@@ -1389,6 +1567,8 @@ async function startServer() {
             timestamp?: number[];
             indicators?: {
               quote?: Array<{
+                high?: Array<number | null>;
+                low?: Array<number | null>;
                 close?: Array<number | null>;
               }>;
             };
@@ -1398,7 +1578,10 @@ async function startServer() {
 
       const result = raw?.chart?.result?.[0];
       const timestamps = result?.timestamp ?? [];
-      const rawCloses = result?.indicators?.quote?.[0]?.close ?? [];
+      const quote0 = result?.indicators?.quote?.[0];
+      const rawHighs = quote0?.high ?? [];
+      const rawLows = quote0?.low ?? [];
+      const rawCloses = quote0?.close ?? [];
       if (!result || timestamps.length === 0) {
         const stale = screenerSmaCache.get(ticker);
         return stale ? { ...stale.snapshot, source: 'cache' } : null;
@@ -1411,17 +1594,31 @@ async function startServer() {
         meta.regularMarketPrice > 0
           ? meta.regularMarketPrice
           : null;
+      const regDayHigh =
+        typeof meta?.regularMarketDayHigh === 'number' &&
+        Number.isFinite(meta.regularMarketDayHigh) &&
+        meta.regularMarketDayHigh > 0
+          ? meta.regularMarketDayHigh
+          : null;
+      const regDayLow =
+        typeof meta?.regularMarketDayLow === 'number' &&
+        Number.isFinite(meta.regularMarketDayLow) &&
+        meta.regularMarketDayLow > 0
+          ? meta.regularMarketDayLow
+          : null;
       const regWibDate =
         typeof meta?.regularMarketTime === 'number' && Number.isFinite(meta.regularMarketTime)
           ? epochToWibDate(meta.regularMarketTime)
           : null;
 
-      const byWibDate = new Map<string, number>();
+      const byWibDate = new Map<string, ScreenerDailyBar>();
       for (let i = 0; i < timestamps.length; i += 1) {
         const ts = timestamps[i];
         if (typeof ts !== 'number' || !Number.isFinite(ts)) continue;
         const wibDate = epochToWibDate(ts);
         let closeVal = rawCloses[i];
+        let highVal = rawHighs[i];
+        let lowVal = rawLows[i];
         const isLatestBar =
           i === timestamps.length - 1 || (regWibDate !== null && wibDate === regWibDate);
         if (isLatestBar && regPrice !== null) {
@@ -1432,31 +1629,60 @@ async function startServer() {
         if (typeof closeVal === 'number' && Number.isFinite(closeVal) && closeVal > 0) {
           if (regPrice !== null && regWibDate !== null && wibDate === regWibDate) {
             closeVal = regPrice;
+            if (regDayHigh !== null) {
+              highVal = typeof highVal === 'number' && Number.isFinite(highVal) && highVal > 0
+                ? Math.max(highVal, regDayHigh, closeVal)
+                : Math.max(regDayHigh, closeVal);
+            }
+            if (regDayLow !== null) {
+              lowVal = typeof lowVal === 'number' && Number.isFinite(lowVal) && lowVal > 0
+                ? Math.min(lowVal, regDayLow, closeVal)
+                : Math.min(regDayLow, closeVal);
+            }
           }
-          byWibDate.set(wibDate, Number(closeVal.toFixed(2)));
+          const safeHigh =
+            typeof highVal === 'number' && Number.isFinite(highVal) && highVal > 0
+              ? Math.max(highVal, closeVal)
+              : closeVal;
+          const safeLow =
+            typeof lowVal === 'number' && Number.isFinite(lowVal) && lowVal > 0
+              ? Math.min(lowVal, closeVal)
+              : closeVal;
+          byWibDate.set(wibDate, {
+            wibDate,
+            high: Number(safeHigh.toFixed(2)),
+            low: Number(safeLow.toFixed(2)),
+            close: Number(closeVal.toFixed(2)),
+          });
         }
       }
 
-      const sortedEntries = Array.from(byWibDate.entries()).sort((a, b) =>
-        a[0].localeCompare(b[0])
+      const sortedBars = Array.from(byWibDate.values()).sort((a, b) =>
+        a.wibDate.localeCompare(b.wibDate)
       );
-      if (regPrice !== null && regWibDate !== null && sortedEntries.length > 0) {
-        const lastDate = sortedEntries[sortedEntries.length - 1][0];
+      if (regPrice !== null && regWibDate !== null && sortedBars.length > 0) {
+        const lastDate = sortedBars[sortedBars.length - 1].wibDate;
         if (regWibDate > lastDate) {
-          sortedEntries.push([regWibDate, Number(regPrice.toFixed(2))]);
+          const synHigh = Math.max(regPrice, regDayHigh ?? regPrice);
+          const synLow = Math.min(regPrice, regDayLow ?? regPrice);
+          sortedBars.push({
+            wibDate: regWibDate,
+            high: Number(synHigh.toFixed(2)),
+            low: Number(synLow.toFixed(2)),
+            close: Number(regPrice.toFixed(2)),
+          });
         }
       }
 
-      if (sortedEntries.length === 0) {
+      if (sortedBars.length === 0) {
         const stale = screenerSmaCache.get(ticker);
         return stale ? { ...stale.snapshot, source: 'cache' } : null;
       }
 
-      const closes = sortedEntries.map((entry) => entry[1]);
-      const lastEntry = sortedEntries[sortedEntries.length - 1];
+      const lastBar = sortedBars[sortedBars.length - 1];
       const prevTradingDayClose =
-        closes.length >= 2 ? closes[closes.length - 2] : lastEntry[1];
-      const price = Math.round(regPrice ?? lastEntry[1]);
+        sortedBars.length >= 2 ? sortedBars[sortedBars.length - 2].close : lastBar.close;
+      const price = Math.round(regPrice ?? lastBar.close);
       // Note: do NOT fall back to chartPreviousClose on range=2y (it reflects the close from 2 years ago)
       const prevClose = Math.round(
         typeof meta?.previousClose === 'number' && meta.previousClose > 0
@@ -1470,10 +1696,10 @@ async function startServer() {
 
       const snapshot = buildScreenerSnapshotFromSeries(
         ticker,
-        closes,
+        sortedBars,
         price,
         prevClose,
-        lastEntry[0],
+        lastBar.wibDate,
         fetchedAtIso,
         'live'
       );

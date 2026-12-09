@@ -27,6 +27,7 @@ export interface ChartIndicatorConfig {
   yearlyVwapSd2: boolean;
   showRsi: boolean;
   rsiPeriod: number;
+  showRsiDivergence: boolean;
   showVolume: boolean;
   showVolumeMa: boolean;
   volumeMaPeriod: number;
@@ -52,6 +53,7 @@ export const DEFAULT_CHART_INDICATORS: ChartIndicatorConfig = {
   yearlyVwapSd2: true,
   showRsi: true,
   rsiPeriod: 14,
+  showRsiDivergence: true,
   showVolume: true,
   showVolumeMa: true,
   volumeMaPeriod: 20,
@@ -232,6 +234,154 @@ export function computeRsiSeries(candles: ChartCandle[], period = 14): LinePoint
   }
 
   return result;
+}
+
+export interface RsiDivergenceSignal {
+  type: 'bullish' | 'bearish';
+  startIndex: number;
+  endIndex: number;
+  startTime: string | number;
+  endTime: string | number;
+  startDate: string;
+  endDate: string;
+  startPrice: number;
+  endPrice: number;
+  startRsi: number;
+  endRsi: number;
+  barsAgo: number;
+  confirmedBarsAgo: number;
+}
+
+/**
+ * Detect TradingView-standard Regular Bullish & Regular Bearish RSI Divergences:
+ * - Pivot Lookback Left = 5, Pivot Lookback Right = 5
+ * - Pivot separation between 5 and 60 bars
+ * - Regular Bullish: Price Lower Low (low2 < low1) & RSI Higher Low (rsi2 > rsi1)
+ * - Regular Bearish: Price Higher High (high2 > high1) & RSI Lower High (rsi2 < rsi1)
+ */
+export function detectRsiDivergences(
+  candles: ChartCandle[],
+  rsiPeriod = 14,
+  options?: {
+    pivotLeft?: number;
+    pivotRight?: number;
+    rangeLower?: number;
+    rangeUpper?: number;
+  }
+): RsiDivergenceSignal[] {
+  const pivotLeft = options?.pivotLeft ?? 5;
+  const pivotRight = options?.pivotRight ?? 5;
+  const rangeLower = options?.rangeLower ?? 5;
+  const rangeUpper = options?.rangeUpper ?? 60;
+
+  const n = candles.length;
+  if (n < rsiPeriod + pivotLeft + pivotRight + rangeLower + 2) return [];
+
+  const rsiPoints = computeRsiSeries(candles, rsiPeriod);
+  const rsiByTime = new Map<string | number, number>();
+  for (const pt of rsiPoints) {
+    rsiByTime.set(pt.time, pt.value);
+  }
+  const rsiValues: Array<number | null> = candles.map((c) => rsiByTime.get(c.time) ?? null);
+
+  const divergences: RsiDivergenceSignal[] = [];
+  let lastPivotLowIdx: number | null = null;
+  let lastPivotHighIdx: number | null = null;
+
+  for (let i = pivotLeft; i <= n - 1 - pivotRight; i += 1) {
+    const val = rsiValues[i];
+    if (val === null) continue;
+
+    // Check Pivot Low (matches Pine Script ta.pivotlow: <= left, < right)
+    let isPivotLow = true;
+    for (let k = i - pivotLeft; k <= i + pivotRight; k += 1) {
+      if (k === i) continue;
+      const neighbor = rsiValues[k];
+      if (neighbor === null) {
+        isPivotLow = false;
+        break;
+      }
+      if (k < i ? val > neighbor : val >= neighbor) {
+        isPivotLow = false;
+        break;
+      }
+    }
+
+    if (isPivotLow) {
+      if (lastPivotLowIdx !== null) {
+        const dist = i - lastPivotLowIdx;
+        if (dist >= rangeLower && dist <= rangeUpper) {
+          const prevRsi = rsiValues[lastPivotLowIdx]!;
+          const prevLow = candles[lastPivotLowIdx].low;
+          const currLow = candles[i].low;
+          if (currLow < prevLow && val > prevRsi) {
+            divergences.push({
+              type: 'bullish',
+              startIndex: lastPivotLowIdx,
+              endIndex: i,
+              startTime: candles[lastPivotLowIdx].time,
+              endTime: candles[i].time,
+              startDate: candles[lastPivotLowIdx].wibDate,
+              endDate: candles[i].wibDate,
+              startPrice: prevLow,
+              endPrice: currLow,
+              startRsi: prevRsi,
+              endRsi: val,
+              barsAgo: n - 1 - i,
+              confirmedBarsAgo: n - 1 - (i + pivotRight),
+            });
+          }
+        }
+      }
+      lastPivotLowIdx = i;
+    }
+
+    // Check Pivot High (matches Pine Script ta.pivothigh: >= left, > right)
+    let isPivotHigh = true;
+    for (let k = i - pivotLeft; k <= i + pivotRight; k += 1) {
+      if (k === i) continue;
+      const neighbor = rsiValues[k];
+      if (neighbor === null) {
+        isPivotHigh = false;
+        break;
+      }
+      if (k < i ? val < neighbor : val <= neighbor) {
+        isPivotHigh = false;
+        break;
+      }
+    }
+
+    if (isPivotHigh) {
+      if (lastPivotHighIdx !== null) {
+        const dist = i - lastPivotHighIdx;
+        if (dist >= rangeLower && dist <= rangeUpper) {
+          const prevRsi = rsiValues[lastPivotHighIdx]!;
+          const prevHigh = candles[lastPivotHighIdx].high;
+          const currHigh = candles[i].high;
+          if (currHigh > prevHigh && val < prevRsi) {
+            divergences.push({
+              type: 'bearish',
+              startIndex: lastPivotHighIdx,
+              endIndex: i,
+              startTime: candles[lastPivotHighIdx].time,
+              endTime: candles[i].time,
+              startDate: candles[lastPivotHighIdx].wibDate,
+              endDate: candles[i].wibDate,
+              startPrice: prevHigh,
+              endPrice: currHigh,
+              startRsi: prevRsi,
+              endRsi: val,
+              barsAgo: n - 1 - i,
+              confirmedBarsAgo: n - 1 - (i + pivotRight),
+            });
+          }
+        }
+      }
+      lastPivotHighIdx = i;
+    }
+  }
+
+  return divergences;
 }
 
 /**
