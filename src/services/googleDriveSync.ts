@@ -29,7 +29,13 @@ export const CHART_STORAGE_KEYS = {
   INDICATORS: 'bursalog_chart_indicators_v1',
   SCALE_MODE: 'bursalog_chart_scale_v1',
   DRAWINGS: 'bursalog_chart_drawings_v1',
+  TICKER_NOTES: 'matomemasu_chart_ticker_notes_v1',
 } as const;
+
+export interface ChartTickerNoteBackupEntry {
+  text: string;
+  updatedAt: string;
+}
 
 export interface MatomemasuCloudBackupPayload {
   version: 1;
@@ -48,6 +54,7 @@ export interface MatomemasuCloudBackupPayload {
   customEmitens: Emiten[];
   chartIndicators?: unknown;
   chartDrawings?: Record<string, unknown[]>;
+  chartTickerNotes?: Record<string, ChartTickerNoteBackupEntry | string>;
   chartScaleMode?: string;
 }
 

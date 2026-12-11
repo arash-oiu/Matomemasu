@@ -907,10 +907,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 )}
               </p>
               <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">
-                {tr(
-                  `Berisi ${pendingImport.payload.trades.length} transaksi, ${pendingImport.payload.dailyWatchlists?.length ?? 0} watchlist harian, dan ${pendingImport.payload.stockUniverse?.length ?? 0} kategori Stockverse. Data lokal saat ini akan diganti.`,
-                  `Contains ${pendingImport.payload.trades.length} trades, ${pendingImport.payload.dailyWatchlists?.length ?? 0} daily watchlists, and ${pendingImport.payload.stockUniverse?.length ?? 0} Stockverse lists. Current local data will be replaced.`
-                )}
+                {(() => {
+                  const chartNotesCount =
+                    pendingImport.payload.chartTickerNotes &&
+                    typeof pendingImport.payload.chartTickerNotes === 'object'
+                      ? Object.keys(pendingImport.payload.chartTickerNotes).length
+                      : 0;
+                  return tr(
+                    `Berisi ${pendingImport.payload.trades.length} transaksi, ${pendingImport.payload.dailyWatchlists?.length ?? 0} watchlist harian, ${pendingImport.payload.stockUniverse?.length ?? 0} kategori Stockverse${chartNotesCount > 0 ? `, dan ${chartNotesCount} catatan emiten di chart` : ''}. Data lokal saat ini akan diganti.`,
+                    `Contains ${pendingImport.payload.trades.length} trades, ${pendingImport.payload.dailyWatchlists?.length ?? 0} daily watchlists, ${pendingImport.payload.stockUniverse?.length ?? 0} Stockverse lists${chartNotesCount > 0 ? `, and ${chartNotesCount} per-stock chart notes` : ''}. Current local data will be replaced.`
+                  );
+                })()}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">

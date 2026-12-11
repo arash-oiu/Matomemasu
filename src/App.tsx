@@ -729,6 +729,9 @@ function AppShell() {
       CHART_STORAGE_KEYS.DRAWINGS,
       undefined
     );
+    const chartTickerNotes = readStorage<
+      Record<string, { text: string; updatedAt: string }> | undefined
+    >(CHART_STORAGE_KEYS.TICKER_NOTES, undefined);
     let chartScaleMode: string | undefined;
     try {
       const rawScale = window.localStorage.getItem(CHART_STORAGE_KEYS.SCALE_MODE);
@@ -754,6 +757,7 @@ function AppShell() {
       customEmitens: emitens.filter((e) => e.isCustom),
       chartIndicators,
       chartDrawings,
+      chartTickerNotes,
       chartScaleMode,
     };
   }, [
@@ -822,6 +826,43 @@ function AppShell() {
       } else {
         window.localStorage.removeItem(CHART_STORAGE_KEYS.DRAWINGS);
       }
+      if (
+        payload.chartTickerNotes &&
+        typeof payload.chartTickerNotes === 'object' &&
+        !Array.isArray(payload.chartTickerNotes)
+      ) {
+        const normalizedNotes: Record<string, { text: string; updatedAt: string }> = {};
+        const fallbackTimestamp = payload.exportedAt || new Date().toISOString();
+        for (const [rawTicker, rawEntry] of Object.entries(payload.chartTickerNotes)) {
+          const cleanTicker = rawTicker.trim().toUpperCase();
+          if (!cleanTicker) continue;
+          if (typeof rawEntry === 'string') {
+            if (rawEntry.trim()) {
+              normalizedNotes[cleanTicker] = {
+                text: rawEntry,
+                updatedAt: fallbackTimestamp,
+              };
+            }
+          } else if (
+            rawEntry &&
+            typeof rawEntry === 'object' &&
+            typeof rawEntry.text === 'string' &&
+            rawEntry.text.trim()
+          ) {
+            normalizedNotes[cleanTicker] = {
+              text: rawEntry.text,
+              updatedAt:
+                typeof rawEntry.updatedAt === 'string' && rawEntry.updatedAt
+                  ? rawEntry.updatedAt
+                  : fallbackTimestamp,
+            };
+          }
+        }
+        window.localStorage.setItem(
+          CHART_STORAGE_KEYS.TICKER_NOTES,
+          JSON.stringify(normalizedNotes)
+        );
+      }
       if (typeof payload.chartScaleMode === 'string') {
         window.localStorage.setItem(CHART_STORAGE_KEYS.SCALE_MODE, payload.chartScaleMode);
       }
@@ -837,17 +878,49 @@ function AppShell() {
     const json = JSON.stringify(payload, null, 2);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
+    const monthNamesId = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des',
+    ];
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const getPart = (type: string) => parts.find((p) => p.type === type)?.value ?? '00';
+    const day = getPart('day');
+    const monthIdx = Math.max(0, Math.min(11, Number(getPart('month')) - 1));
+    const monthLabel = monthNamesId[monthIdx] ?? 'Jan';
+    const year = getPart('year');
+    const hour = getPart('hour');
+    const minute = getPart('minute');
+    const fileName = `matomemasu-backup-${day}-${monthLabel}-${year}_${hour}-${minute}-WIB.json`;
+
     const a = document.createElement('a');
     a.href = url;
-    a.download = `matomemasu-backup-${getWibTodayDateString()}.json`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast(
       tr(
-        'File cadangan (.json) berhasil diunduh. Simpan di folder Drive C / Data D pilihan Anda.',
-        'Backup file (.json) downloaded. Save it to your preferred local folder.'
+        `File cadangan "${fileName}" berhasil diunduh.`,
+        `Backup file "${fileName}" downloaded.`
       )
     );
   }, [buildLocalBackupPayload, showToast, tr]);

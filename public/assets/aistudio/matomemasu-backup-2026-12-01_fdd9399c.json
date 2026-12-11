@@ -1,0 +1,5753 @@
+{
+  "version": 1,
+  "appName": "Matomemasu",
+  "exportedAt": "2026-12-08T02:11:12.057Z",
+  "trades": [
+    {
+      "date": "2026-11-02",
+      "time": "14:53",
+      "ticker": "MDKA",
+      "action": "BELI",
+      "lots": 5,
+      "price": 1905,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796025366196-ayiz"
+    },
+    {
+      "date": "2026-11-02",
+      "time": "14:56",
+      "ticker": "BIPI",
+      "action": "BELI",
+      "lots": 100,
+      "price": 80,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796025428364-wb4v"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "13:39",
+      "ticker": "KIJA",
+      "action": "BELI",
+      "lots": 100,
+      "price": 115,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107193012-qg50"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "13:40",
+      "ticker": "MDKA",
+      "action": "JUAL",
+      "lots": 5,
+      "price": 1960,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107251406-lj60"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "13:43",
+      "ticker": "KIJA",
+      "action": "BELI",
+      "lots": 100,
+      "price": 115,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107274548-f6xb"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "13:44",
+      "ticker": "BIPI",
+      "action": "BELI",
+      "lots": 100,
+      "price": 80,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107408429-igre"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "13:44",
+      "ticker": "KIJA",
+      "action": "JUAL",
+      "lots": 200,
+      "price": 109,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107468067-k3ji"
+    },
+    {
+      "date": "2026-11-04",
+      "time": "13:44",
+      "ticker": "BIPI",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 77,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107510418-2rqg"
+    },
+    {
+      "date": "2026-11-04",
+      "time": "13:45",
+      "ticker": "BIPI",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 77,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107528279-iqfr"
+    },
+    {
+      "date": "2026-11-04",
+      "time": "13:45",
+      "ticker": "EMAS",
+      "action": "BELI",
+      "lots": 1,
+      "price": 5125,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107567587-s3p1"
+    },
+    {
+      "date": "2026-11-04",
+      "time": "13:46",
+      "ticker": "EMAS",
+      "action": "BELI",
+      "lots": 1,
+      "price": 5125,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107615852-t7y4"
+    },
+    {
+      "date": "2026-11-04",
+      "time": "13:46",
+      "ticker": "CTRA",
+      "action": "BELI",
+      "lots": 25,
+      "price": 490,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107673193-3w4l"
+    },
+    {
+      "date": "2026-11-05",
+      "time": "13:48",
+      "ticker": "EMAS",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 5700,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107728045-gyi9"
+    },
+    {
+      "date": "2026-11-05",
+      "time": "13:48",
+      "ticker": "EMAS",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 5575,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107747347-enap"
+    },
+    {
+      "date": "2026-11-05",
+      "time": "13:49",
+      "ticker": "CTRA",
+      "action": "JUAL",
+      "lots": 25,
+      "price": 496,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107766384-maif"
+    },
+    {
+      "date": "2026-11-05",
+      "time": "13:49",
+      "ticker": "BIPI",
+      "action": "JUAL",
+      "lots": 100,
+      "price": 77,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107787120-8q2f"
+    },
+    {
+      "date": "2026-11-06",
+      "time": "13:49",
+      "ticker": "MYOR",
+      "action": "BELI",
+      "lots": 10,
+      "price": 1345,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107810861-s5zw"
+    },
+    {
+      "date": "2026-11-09",
+      "time": "13:50",
+      "ticker": "JPFA",
+      "action": "BELI",
+      "lots": 30,
+      "price": 1505,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107844778-ev1u"
+    },
+    {
+      "date": "2026-11-10",
+      "time": "13:50",
+      "ticker": "MYOR",
+      "action": "JUAL",
+      "lots": 10,
+      "price": 1355,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107872044-amjp"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "13:51",
+      "ticker": "JPFA",
+      "action": "JUAL",
+      "lots": 30,
+      "price": 1470,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107904270-hbno"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "13:52",
+      "ticker": "BUVA",
+      "action": "BELI",
+      "lots": 298,
+      "price": 326,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107940172-qokd"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "14:00",
+      "ticker": "BUVA",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 336,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796107978164-gvmp"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "14:07",
+      "ticker": "BUVA",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 340,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108023869-z9fa"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "14:02",
+      "ticker": "BUVA",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 346,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108039132-6nis"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "14:03",
+      "ticker": "BUVA",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 348,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108054119-txk1"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "14:01",
+      "ticker": "BUVA",
+      "action": "JUAL",
+      "lots": 50,
+      "price": 340,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108081373-4m9f"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "14:10",
+      "ticker": "BUVA",
+      "action": "JUAL",
+      "lots": 48,
+      "price": 346,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108104646-94tq"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "15:00",
+      "ticker": "VKTR",
+      "action": "BELI",
+      "lots": 100,
+      "price": 270,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108297038-q78p"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "15:01",
+      "ticker": "VKTR",
+      "action": "JUAL",
+      "lots": 100,
+      "price": 268,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108314281-q6r8"
+    },
+    {
+      "date": "2026-11-12",
+      "time": "13:58",
+      "ticker": "KOTA",
+      "action": "BELI",
+      "lots": 300,
+      "price": 55,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108346122-7a8j"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "13:59",
+      "ticker": "BRMS",
+      "action": "BELI",
+      "lots": 35,
+      "price": 304,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108398046-xo9v"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "13:59",
+      "ticker": "BRMS",
+      "action": "BELI",
+      "lots": 35,
+      "price": 302,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108413873-a93r"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:00",
+      "ticker": "JPFA",
+      "action": "BELI",
+      "lots": 10,
+      "price": 1525,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108490721-z7cj"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:01",
+      "ticker": "KOTA",
+      "action": "JUAL",
+      "lots": 300,
+      "price": 56,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108514473-mjd3"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:01",
+      "ticker": "BRMS",
+      "action": "BELI",
+      "lots": 70,
+      "price": 310,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108542181-f3dr"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:02",
+      "ticker": "BRMS",
+      "action": "JUAL",
+      "lots": 30,
+      "price": 334,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108569698-27wl"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:06",
+      "ticker": "BRMS",
+      "action": "JUAL",
+      "lots": 30,
+      "price": 356,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108792173-gv69"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:06",
+      "ticker": "BRMS",
+      "action": "JUAL",
+      "lots": 30,
+      "price": 354,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108810997-b1e3"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:07",
+      "ticker": "BRMS",
+      "action": "JUAL",
+      "lots": 30,
+      "price": 346,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108833512-14pf"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "14:07",
+      "ticker": "BRMS",
+      "action": "JUAL",
+      "lots": 20,
+      "price": 338,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108865059-eyih"
+    },
+    {
+      "date": "2026-11-16",
+      "time": "14:07",
+      "ticker": "INDY",
+      "action": "BELI",
+      "lots": 5,
+      "price": 1885,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108902346-i13d"
+    },
+    {
+      "date": "2026-11-16",
+      "time": "14:09",
+      "ticker": "BBYB",
+      "action": "BELI",
+      "lots": 62,
+      "price": 160,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796108975499-tehh"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:10",
+      "ticker": "JPFA",
+      "action": "BELI",
+      "lots": 10,
+      "price": 1550,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109042830-6dni"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:10",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 20,
+      "price": 172,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109076191-hdax"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:11",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 10,
+      "price": 174,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109093717-2797"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:11",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 10,
+      "price": 175,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109113740-jgcz"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:11",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 10,
+      "price": 176,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109132542-e5hk"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "14:12",
+      "ticker": "EXCL",
+      "action": "BELI",
+      "lots": 10,
+      "price": 1540,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109154790-zldb"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:12",
+      "ticker": "INDY",
+      "action": "JUAL",
+      "lots": 5,
+      "price": 1755,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109177122-d0t3"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:12",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1665,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109204486-hrg6"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:13",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1670,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109222564-d8f4"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:13",
+      "ticker": "JPFA",
+      "action": "JUAL",
+      "lots": 20,
+      "price": 1515,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109250451-11lr"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:14",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1720,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109281319-6qkx"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:14",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1715,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109298522-a4p5"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:15",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 3,
+      "price": 187,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109341065-x527"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:15",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1710,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109360330-fdt9"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:16",
+      "ticker": "ARTO",
+      "action": "BELI",
+      "lots": 5,
+      "price": 555,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109387882-wk0z"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:16",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 4,
+      "price": 185,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109416134-ch7j"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:17",
+      "ticker": "BBYB",
+      "action": "JUAL",
+      "lots": 5,
+      "price": 183,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109436631-2emc"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:17",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1760,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109461987-21et"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:17",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1765,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109479669-ggb3"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:18",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 1700,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109503529-7kjk"
+    },
+    {
+      "date": "2026-11-18",
+      "time": "14:18",
+      "ticker": "EXCL",
+      "action": "JUAL",
+      "lots": 2,
+      "price": 1685,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109516880-c8us"
+    },
+    {
+      "date": "2026-11-19",
+      "time": "14:25",
+      "ticker": "INET",
+      "action": "BELI",
+      "lots": 60,
+      "price": 179,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109952907-h58w"
+    },
+    {
+      "date": "2026-11-19",
+      "time": "14:25",
+      "ticker": "INET",
+      "action": "BELI",
+      "lots": 130,
+      "price": 178,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796109994359-hy1b"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:27",
+      "ticker": "EMAS",
+      "action": "BELI",
+      "lots": 3,
+      "price": 4530,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110046959-s59h"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:27",
+      "ticker": "CUAN",
+      "action": "BELI",
+      "lots": 100,
+      "price": 332,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110065140-9byy"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:27",
+      "ticker": "CUAN",
+      "action": "JUAL",
+      "lots": 25,
+      "price": 362,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110093019-6tad"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:28",
+      "ticker": "EMAS",
+      "action": "JUAL",
+      "lots": 3,
+      "price": 4560,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110116680-y6cp"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:28",
+      "ticker": "ARTO",
+      "action": "JUAL",
+      "lots": 5,
+      "price": 535,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110134895-lbzi"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:28",
+      "ticker": "CUAN",
+      "action": "JUAL",
+      "lots": 25,
+      "price": 394,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110156319-nf0x"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "14:30",
+      "ticker": "DOOH",
+      "action": "BELI",
+      "lots": 30,
+      "price": 210,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110243170-eebz"
+    },
+    {
+      "date": "2026-11-24",
+      "time": "14:30",
+      "ticker": "TINS",
+      "action": "BELI",
+      "lots": 5,
+      "price": 3190,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110264579-g600"
+    },
+    {
+      "date": "2026-11-24",
+      "time": "14:31",
+      "ticker": "INET",
+      "action": "JUAL",
+      "lots": 90,
+      "price": 187,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110305838-kbds"
+    },
+    {
+      "date": "2026-11-24",
+      "time": "14:31",
+      "ticker": "CUAN",
+      "action": "JUAL",
+      "lots": 25,
+      "price": 388,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110327113-1kkr"
+    },
+    {
+      "date": "2026-11-24",
+      "time": "14:32",
+      "ticker": "CUAN",
+      "action": "JUAL",
+      "lots": 15,
+      "price": 384,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110346447-balq"
+    },
+    {
+      "date": "2026-11-24",
+      "time": "14:32",
+      "ticker": "INET",
+      "action": "JUAL",
+      "lots": 100,
+      "price": 183,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110371585-spjy"
+    },
+    {
+      "date": "2026-11-25",
+      "time": "14:32",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 3,
+      "price": 3040,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110408170-hdjz"
+    },
+    {
+      "date": "2026-11-25",
+      "time": "14:33",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 2,
+      "price": 3050,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110431629-qc20"
+    },
+    {
+      "date": "2026-11-25",
+      "time": "14:33",
+      "ticker": "CUAN",
+      "action": "JUAL",
+      "lots": 10,
+      "price": 366,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110449831-afqo"
+    },
+    {
+      "date": "2026-11-26",
+      "time": "14:34",
+      "ticker": "DOOH",
+      "action": "BELI",
+      "lots": 90,
+      "price": 202,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110479188-0w5g"
+    },
+    {
+      "date": "2026-11-27",
+      "time": "14:35",
+      "ticker": "TINS",
+      "action": "BELI",
+      "lots": 27,
+      "price": 2880,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110520743-2g5q"
+    },
+    {
+      "date": "2026-11-27",
+      "time": "14:35",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 21,
+      "price": 2900,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110550402-bgh0"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:36",
+      "ticker": "DOOH",
+      "action": "JUAL",
+      "lots": 80,
+      "price": 206,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110597101-lfze"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:36",
+      "ticker": "DOOH",
+      "action": "JUAL",
+      "lots": 40,
+      "price": 208,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110625239-vygf"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:37",
+      "ticker": "INDY",
+      "action": "BELI",
+      "lots": 3,
+      "price": 1580,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110689656-mimj"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:38",
+      "ticker": "INDY",
+      "action": "BELI",
+      "lots": 3,
+      "price": 1575,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110721105-9ww3"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:38",
+      "ticker": "RAJA",
+      "action": "BELI",
+      "lots": 10,
+      "price": 440,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110747590-5a36"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:39",
+      "ticker": "INDY",
+      "action": "BELI",
+      "lots": 6,
+      "price": 1580,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110785030-wmr8"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:39",
+      "ticker": "RAJA",
+      "action": "BELI",
+      "lots": 10,
+      "price": 438,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110807328-0x3l"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:40",
+      "ticker": "RAJA",
+      "action": "BELI",
+      "lots": 5,
+      "price": 436,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110824983-96nm"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:40",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 3080,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110853370-fc2g"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:41",
+      "ticker": "RAJA",
+      "action": "BELI",
+      "lots": 25,
+      "price": 438,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110884650-udbj"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:41",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 2,
+      "price": 3070,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796110900691-tpoc"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "14:41",
+      "ticker": "BRMS",
+      "action": "BELI",
+      "lots": 20,
+      "price": 320,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796111045344-fdih"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "14:46",
+      "ticker": "BRMS",
+      "action": "BELI",
+      "lots": 60,
+      "price": 330,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796111200187-cm8g"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "14:46",
+      "ticker": "RAJA",
+      "action": "JUAL",
+      "lots": 5,
+      "price": 484,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796111233469-evtj"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "14:47",
+      "ticker": "RAJA",
+      "action": "JUAL",
+      "lots": 10,
+      "price": 486,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796111245872-9r1f"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "14:47",
+      "ticker": "RAJA",
+      "action": "JUAL",
+      "lots": 5,
+      "price": 488,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796111257684-wnmm"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "19:33",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 1,
+      "price": 3190,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796128398502-ovxw"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "09:39",
+      "ticker": "INDY",
+      "action": "JUAL",
+      "lots": 12,
+      "price": 1660,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796218793798-m2s1"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "09:39",
+      "ticker": "TINS",
+      "action": "JUAL",
+      "lots": 2,
+      "price": 3160,
+      "feePct": 0.28,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796218810625-e2cg"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "13:48",
+      "ticker": "RAJA",
+      "action": "BELI",
+      "lots": 6,
+      "price": 525,
+      "feePct": 0.18,
+      "strategy": "Swing Trade",
+      "psychology": "Disiplin",
+      "tags": [],
+      "notes": "",
+      "id": "trd-1796262542469-8ac3"
+    }
+  ],
+  "reflections": [
+    {
+      "id": "ref-001",
+      "date": "2026-11-24",
+      "ihsgMood": "Sideways",
+      "followedPlan": true,
+      "managedRisk": true,
+      "noFomo": true,
+      "note": "Tidak ada setup bersih hari ini, memilih wait & see sambil memantau pergerakan harga emas dan saham perbankan.",
+      "createdAt": "2026-11-24T09:20:00.000Z"
+    },
+    {
+      "id": "ref-002",
+      "date": "2026-11-25",
+      "ihsgMood": "Bullish",
+      "followedPlan": true,
+      "managedRisk": true,
+      "noFomo": true,
+      "note": "Eksekusi breakout ANTM berjalan sesuai rencana. Stop loss langsung dicatat di jurnal untuk menghindari keraguan.",
+      "createdAt": "2026-11-25T09:25:00.000Z"
+    },
+    {
+      "id": "ref-003",
+      "date": "2026-11-26",
+      "ihsgMood": "Bullish",
+      "followedPlan": true,
+      "managedRisk": true,
+      "noFomo": true,
+      "note": "Hold seluruh posisi aktif. Perhatikan konsentrasi sektor Keuangan & Grup BUMN agar tidak melewati 40% total portofolio.",
+      "createdAt": "2026-11-26T09:18:00.000Z"
+    }
+  ],
+  "dailyWatchlists": [
+    {
+      "date": "2026-12-02",
+      "items": [
+        {
+          "id": "wl-1796171384863-aic1",
+          "ticker": "CTRA",
+          "category": "D",
+          "note": "> 460 defend",
+          "createdAt": "2026-12-02T00:29:44.863Z",
+          "updatedAt": "2026-12-05T12:25:41.244Z"
+        },
+        {
+          "id": "wl-1796171382051-uhjs",
+          "ticker": "KIJA",
+          "category": "B",
+          "note": "110",
+          "createdAt": "2026-12-02T00:29:42.051Z",
+          "updatedAt": "2026-12-07T17:24:43.883Z"
+        },
+        {
+          "id": "wl-1796171361355-gv7i",
+          "ticker": "SRSN",
+          "category": "E",
+          "note": "> 80",
+          "createdAt": "2026-12-02T00:29:21.355Z",
+          "updatedAt": "2026-12-07T17:32:47.800Z"
+        },
+        {
+          "id": "wl-1796171353207-9o8m",
+          "ticker": "PRDL",
+          "category": "D",
+          "note": "> 100",
+          "createdAt": "2026-12-02T00:29:13.207Z",
+          "updatedAt": "2026-12-05T12:22:48.264Z"
+        }
+      ],
+      "updatedAt": "2026-12-07T17:32:47.800Z"
+    },
+    {
+      "date": "2026-11-30",
+      "items": [
+        {
+          "id": "wl-1795979941692-0cgl",
+          "ticker": "ENRG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T19:19:01.692Z",
+          "updatedAt": "2026-12-05T12:25:30.751Z"
+        }
+      ],
+      "updatedAt": "2026-12-05T12:25:30.751Z"
+    },
+    {
+      "date": "2026-11-29",
+      "items": [
+        {
+          "id": "wl-1795944463921-9ncb",
+          "ticker": "BRMS",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T09:27:43.921Z",
+          "updatedAt": "2026-12-07T18:20:01.160Z"
+        }
+      ],
+      "updatedAt": "2026-12-07T18:20:01.160Z"
+    },
+    {
+      "date": "2026-11-27",
+      "updatedAt": "2026-12-08T01:19:10.691Z",
+      "items": [
+        {
+          "id": "wl-001",
+          "ticker": "BMRI",
+          "category": "E",
+          "note": "Retest support MA20 dengan foreign flow mulai masuk kembali. Incar cicil beli jika bertahan di atas 5.950.",
+          "createdAt": "2026-11-27T01:30:00.000Z",
+          "updatedAt": "2026-12-08T01:19:10.691Z"
+        },
+        {
+          "id": "wl-002",
+          "ticker": "ANTM",
+          "category": "C",
+          "note": "Momentum harga emas global masih kuat. Pantau kelanjutan breakout dengan trailing stop ketat.",
+          "createdAt": "2026-11-27T01:35:00.000Z",
+          "updatedAt": "2026-12-07T17:33:25.368Z"
+        },
+        {
+          "id": "wl-003",
+          "ticker": "ASII",
+          "category": "B",
+          "note": "Masih bergerak sideways di rentang 4.900 - 5.150. Tunggu konfirmasi volume breakout sebelum tambah posisi.",
+          "createdAt": "2026-11-27T01:40:00.000Z",
+          "updatedAt": "2026-11-27T01:40:00.000Z"
+        },
+        {
+          "id": "wl-004",
+          "ticker": "GOTO",
+          "category": "D",
+          "note": "Volatilitas tinggi dan antrean offer masih tebal di area psikologis. Skip dulu kecuali ada lonjakan volume bersih.",
+          "createdAt": "2026-11-27T01:45:00.000Z",
+          "updatedAt": "2026-11-27T01:45:00.000Z"
+        }
+      ]
+    }
+  ],
+  "stockUniverse": [
+    {
+      "id": "uni-commodity",
+      "name": "All Stockverse",
+      "description": "Emiten siklikal & momentum tinggi untuk swing trade mengikuti tren harga komoditas global.",
+      "color": "indigo",
+      "createdAt": "2026-11-05T08:00:00.000Z",
+      "updatedAt": "2026-12-08T02:08:30.080Z",
+      "items": [
+        {
+          "id": "ui-1796459208783-zl0f",
+          "ticker": "STRK",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-12-05T08:26:48.782Z",
+          "updatedAt": "2026-12-05T08:26:51.865Z"
+        },
+        {
+          "id": "ui-1796144862949-s1rl",
+          "ticker": "PRDL",
+          "category": "D",
+          "note": "> 100",
+          "createdAt": "2026-12-01T17:07:42.949Z",
+          "updatedAt": "2026-12-05T12:22:48.264Z"
+        },
+        {
+          "id": "ui-1796144839254-72jh",
+          "ticker": "SRSN",
+          "category": "E",
+          "note": "> 80",
+          "createdAt": "2026-12-01T17:07:19.253Z",
+          "updatedAt": "2026-12-07T17:32:47.800Z"
+        },
+        {
+          "id": "ui-1796086266987-89nu",
+          "ticker": "WIIM",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-12-01T00:51:06.987Z",
+          "updatedAt": "2026-12-07T17:53:03.586Z"
+        },
+        {
+          "id": "ui-1795975892762-dnu2",
+          "ticker": "MHKI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:11:32.762Z",
+          "updatedAt": "2026-12-05T12:22:52.643Z"
+        },
+        {
+          "id": "ui-1795975888038-uc2f",
+          "ticker": "OASA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:11:28.038Z",
+          "updatedAt": "2026-12-05T12:22:52.977Z"
+        },
+        {
+          "id": "ui-1795975873549-d5mk",
+          "ticker": "DOID",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:11:13.549Z",
+          "updatedAt": "2026-12-08T02:01:16.983Z"
+        },
+        {
+          "id": "ui-1795975870048-1rl2",
+          "ticker": "TOBA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:11:10.048Z",
+          "updatedAt": "2026-12-05T12:22:55.648Z"
+        },
+        {
+          "id": "ui-1795975856095-ka4b",
+          "ticker": "IRSX",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:10:56.095Z",
+          "updatedAt": "2026-12-05T12:22:56.049Z"
+        },
+        {
+          "id": "ui-1795975851247-cn9r",
+          "ticker": "KAQI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:10:51.247Z",
+          "updatedAt": "2026-12-05T12:22:57.163Z"
+        },
+        {
+          "id": "ui-1795975841345-cppu",
+          "ticker": "MYOR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:10:41.345Z",
+          "updatedAt": "2026-12-05T12:23:06.915Z"
+        },
+        {
+          "id": "ui-1795975838022-d0th",
+          "ticker": "TOTL",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:10:38.022Z",
+          "updatedAt": "2026-12-07T18:13:55.964Z"
+        },
+        {
+          "id": "ui-1795975779085-hp71",
+          "ticker": "PGAS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:39.085Z",
+          "updatedAt": "2026-12-05T12:23:09.015Z"
+        },
+        {
+          "id": "ui-1795975770663-5she",
+          "ticker": "LSIP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:30.663Z",
+          "updatedAt": "2026-12-05T12:23:10.010Z"
+        },
+        {
+          "id": "ui-1795975761929-n45j",
+          "ticker": "PIPA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:21.929Z",
+          "updatedAt": "2026-12-05T12:23:11.162Z"
+        },
+        {
+          "id": "ui-1795975758286-1ycv",
+          "ticker": "PADA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:18.286Z",
+          "updatedAt": "2026-12-05T12:23:12.189Z"
+        },
+        {
+          "id": "ui-1795975748449-ney8",
+          "ticker": "DOOH",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:08.449Z",
+          "updatedAt": "2026-12-08T02:05:22.786Z"
+        },
+        {
+          "id": "ui-1795975743914-s1ud",
+          "ticker": "CLEO",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:03.914Z",
+          "updatedAt": "2026-12-08T01:39:50.520Z"
+        },
+        {
+          "id": "ui-1795975740158-cuc5",
+          "ticker": "ASRI",
+          "category": "B",
+          "note": "",
+          "createdAt": "2026-11-29T18:09:00.158Z",
+          "updatedAt": "2026-12-07T18:17:25.083Z"
+        },
+        {
+          "id": "ui-1795975730845-u250",
+          "ticker": "APEX",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:50.845Z",
+          "updatedAt": "2026-12-07T17:52:46.558Z"
+        },
+        {
+          "id": "ui-1795975727411-62qu",
+          "ticker": "AMRT",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:47.411Z",
+          "updatedAt": "2026-12-07T17:51:48.222Z"
+        },
+        {
+          "id": "ui-1795975721320-gp42",
+          "ticker": "JSMR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:41.320Z",
+          "updatedAt": "2026-12-05T12:23:21.290Z"
+        },
+        {
+          "id": "ui-1795975716237-29ya",
+          "ticker": "ITMG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:36.237Z",
+          "updatedAt": "2026-12-05T12:23:22.385Z"
+        },
+        {
+          "id": "ui-1795975706173-cg45",
+          "ticker": "ERAL",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:26.173Z",
+          "updatedAt": "2026-12-05T12:23:22.896Z"
+        },
+        {
+          "id": "ui-1795975701932-ozj6",
+          "ticker": "NSSS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:21.932Z",
+          "updatedAt": "2026-12-05T12:23:23.341Z"
+        },
+        {
+          "id": "ui-1795975686611-gec8",
+          "ticker": "IMJS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:08:06.611Z",
+          "updatedAt": "2026-12-05T12:23:23.624Z"
+        },
+        {
+          "id": "ui-1795975676355-droh",
+          "ticker": "IMAS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:56.355Z",
+          "updatedAt": "2026-12-05T12:23:23.944Z"
+        },
+        {
+          "id": "ui-1795975669942-jfs9",
+          "ticker": "DSNG",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:49.942Z",
+          "updatedAt": "2026-12-08T02:06:59.961Z"
+        },
+        {
+          "id": "ui-1795975659723-m6ky",
+          "ticker": "MOLI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:39.723Z",
+          "updatedAt": "2026-12-05T12:23:24.834Z"
+        },
+        {
+          "id": "ui-1795975652679-xbv9",
+          "ticker": "HMSP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:32.679Z",
+          "updatedAt": "2026-12-05T12:23:25.316Z"
+        },
+        {
+          "id": "ui-1795975647909-qsrn",
+          "ticker": "SMBR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:27.909Z",
+          "updatedAt": "2026-12-05T12:23:25.759Z"
+        },
+        {
+          "id": "ui-1795975643961-a92r",
+          "ticker": "CPIN",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:23.961Z",
+          "updatedAt": "2026-12-08T01:43:00.411Z"
+        },
+        {
+          "id": "ui-1795975633704-vy3g",
+          "ticker": "AGRO",
+          "category": "B",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:13.704Z",
+          "updatedAt": "2026-12-05T16:55:32.409Z"
+        },
+        {
+          "id": "ui-1795975628893-zf1i",
+          "ticker": "UNVR",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:08.893Z",
+          "updatedAt": "2026-12-07T18:03:34.289Z"
+        },
+        {
+          "id": "ui-1795975620535-fu9v",
+          "ticker": "SIMP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:07:00.535Z",
+          "updatedAt": "2026-12-05T12:23:26.984Z"
+        },
+        {
+          "id": "ui-1795975607668-onih",
+          "ticker": "MUTU",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:47.668Z",
+          "updatedAt": "2026-12-05T12:23:27.260Z"
+        },
+        {
+          "id": "ui-1795975603100-sscy",
+          "ticker": "BEST",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:43.100Z",
+          "updatedAt": "2026-12-08T01:16:26.175Z"
+        },
+        {
+          "id": "ui-1795975598934-b47v",
+          "ticker": "AUTO",
+          "category": "B",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:38.934Z",
+          "updatedAt": "2026-12-08T01:11:34.028Z"
+        },
+        {
+          "id": "ui-1795975587906-b6b2",
+          "ticker": "ICBP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:27.906Z",
+          "updatedAt": "2026-12-05T12:23:28.888Z"
+        },
+        {
+          "id": "ui-1795975583310-vcp3",
+          "ticker": "INDF",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:23.310Z",
+          "updatedAt": "2026-12-05T12:23:29.250Z"
+        },
+        {
+          "id": "ui-1795975577660-2duu",
+          "ticker": "RMKO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:17.660Z",
+          "updatedAt": "2026-12-05T12:23:29.771Z"
+        },
+        {
+          "id": "ui-1795975573077-1c70",
+          "ticker": "DATA",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:06:13.077Z",
+          "updatedAt": "2026-12-08T01:51:22.758Z"
+        },
+        {
+          "id": "ui-1795975563914-j3ag",
+          "ticker": "BWPT",
+          "category": "C",
+          "note": "> 79",
+          "createdAt": "2026-11-29T18:06:03.914Z",
+          "updatedAt": "2026-12-07T18:18:53.804Z"
+        },
+        {
+          "id": "ui-1795975550028-54rr",
+          "ticker": "JPFA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:50.028Z",
+          "updatedAt": "2026-12-05T12:25:07.620Z"
+        },
+        {
+          "id": "ui-1795975545638-fes6",
+          "ticker": "TAPG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:45.638Z",
+          "updatedAt": "2026-12-05T12:23:32.441Z"
+        },
+        {
+          "id": "ui-1795975533994-ojno",
+          "ticker": "PPRE",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:33.994Z",
+          "updatedAt": "2026-12-05T12:23:33.064Z"
+        },
+        {
+          "id": "ui-1795975528099-ek5h",
+          "ticker": "ELSA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:28.099Z",
+          "updatedAt": "2026-12-05T12:23:34.704Z"
+        },
+        {
+          "id": "ui-1795975518883-lxc1",
+          "ticker": "MEDS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:18.883Z",
+          "updatedAt": "2026-12-05T12:23:35.216Z"
+        },
+        {
+          "id": "ui-1795975512803-pkzq",
+          "ticker": "COIN",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:12.803Z",
+          "updatedAt": "2026-12-05T12:23:35.589Z"
+        },
+        {
+          "id": "ui-1795975502235-ddnm",
+          "ticker": "INET",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:05:02.235Z",
+          "updatedAt": "2026-12-05T12:25:08.553Z"
+        },
+        {
+          "id": "ui-1795975497033-hppx",
+          "ticker": "GZCO",
+          "category": "D",
+          "note": "> 110",
+          "createdAt": "2026-11-29T18:04:57.033Z",
+          "updatedAt": "2026-12-08T01:07:09.270Z"
+        },
+        {
+          "id": "ui-1795975489494-e2s9",
+          "ticker": "RMKE",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:04:49.494Z",
+          "updatedAt": "2026-12-05T12:23:35.905Z"
+        },
+        {
+          "id": "ui-1795975465575-utfu",
+          "ticker": "BBTN",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:04:25.575Z",
+          "updatedAt": "2026-12-08T01:16:11.130Z"
+        },
+        {
+          "id": "ui-1795975460111-6rkn",
+          "ticker": "PANI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:04:20.111Z",
+          "updatedAt": "2026-12-05T12:23:40.181Z"
+        },
+        {
+          "id": "ui-1795975450325-74wq",
+          "ticker": "NCKL",
+          "category": "S",
+          "note": "725 - 700",
+          "createdAt": "2026-11-29T18:04:10.325Z",
+          "updatedAt": "2026-12-05T12:32:48.084Z"
+        },
+        {
+          "id": "ui-1795975445104-o9yw",
+          "ticker": "GGRM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:04:05.104Z",
+          "updatedAt": "2026-12-05T12:25:10.725Z"
+        },
+        {
+          "id": "ui-1795975435109-lk0i",
+          "ticker": "WIFI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:55.109Z",
+          "updatedAt": "2026-12-07T17:54:50.519Z"
+        },
+        {
+          "id": "ui-1795975426745-j0lo",
+          "ticker": "CBDK",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:46.745Z",
+          "updatedAt": "2026-12-08T01:37:18.175Z"
+        },
+        {
+          "id": "ui-1795975421861-fe7b",
+          "ticker": "DKFT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:41.860Z",
+          "updatedAt": "2026-12-05T12:23:43.004Z"
+        },
+        {
+          "id": "ui-1795975411206-maf4",
+          "ticker": "FUTR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:31.206Z",
+          "updatedAt": "2026-12-05T12:23:43.543Z"
+        },
+        {
+          "id": "ui-1795975407365-yxmp",
+          "ticker": "IMPC",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:27.365Z",
+          "updatedAt": "2026-12-05T12:23:44.112Z"
+        },
+        {
+          "id": "ui-1795975403465-n9ye",
+          "ticker": "NICL",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:23.465Z",
+          "updatedAt": "2026-12-05T12:23:44.599Z"
+        },
+        {
+          "id": "ui-1795975394824-fhsn",
+          "ticker": "INCO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:14.824Z",
+          "updatedAt": "2026-12-05T12:25:15.022Z"
+        },
+        {
+          "id": "ui-1795975388017-5ye6",
+          "ticker": "ERAA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:03:08.017Z",
+          "updatedAt": "2026-12-05T12:23:45.120Z"
+        },
+        {
+          "id": "ui-1795975353538-nnyb",
+          "ticker": "SMGR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:02:33.538Z",
+          "updatedAt": "2026-12-05T12:23:45.633Z"
+        },
+        {
+          "id": "ui-1795975349588-mffr",
+          "ticker": "MITI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:02:29.588Z",
+          "updatedAt": "2026-12-05T12:23:46.025Z"
+        },
+        {
+          "id": "ui-1795975345537-s6c5",
+          "ticker": "PYFA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:02:25.537Z",
+          "updatedAt": "2026-12-05T12:23:46.432Z"
+        },
+        {
+          "id": "ui-1795975341300-8jee",
+          "ticker": "MEDC",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:02:21.300Z",
+          "updatedAt": "2026-12-05T12:23:46.811Z"
+        },
+        {
+          "id": "ui-1795975327583-2t6k",
+          "ticker": "PSAB",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:02:07.583Z",
+          "updatedAt": "2026-12-05T12:23:47.560Z"
+        },
+        {
+          "id": "ui-1795975317301-iflw",
+          "ticker": "BIPI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:01:57.301Z",
+          "updatedAt": "2026-12-08T01:18:45.783Z"
+        },
+        {
+          "id": "ui-1795975313089-td5s",
+          "ticker": "SUPA",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-11-29T18:01:53.089Z",
+          "updatedAt": "2026-12-07T17:48:49.103Z"
+        },
+        {
+          "id": "ui-1795975308045-os6h",
+          "ticker": "IATA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:01:48.045Z",
+          "updatedAt": "2026-12-05T12:23:48.179Z"
+        },
+        {
+          "id": "ui-1795975302386-xghf",
+          "ticker": "MAPA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:01:42.386Z",
+          "updatedAt": "2026-12-05T12:23:48.621Z"
+        },
+        {
+          "id": "ui-1795975275275-pgpx",
+          "ticker": "AMMN",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:01:15.275Z",
+          "updatedAt": "2026-12-07T17:31:59.420Z"
+        },
+        {
+          "id": "ui-1795975258086-cs2x",
+          "ticker": "MDIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:58.086Z",
+          "updatedAt": "2026-12-05T12:23:51.372Z"
+        },
+        {
+          "id": "ui-1795975254075-97o1",
+          "ticker": "ARCI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:54.075Z",
+          "updatedAt": "2026-12-07T17:32:54.340Z"
+        },
+        {
+          "id": "ui-1795975243578-3h90",
+          "ticker": "JGLE",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:43.578Z",
+          "updatedAt": "2026-12-05T12:23:57.933Z"
+        },
+        {
+          "id": "ui-1795975239233-586c",
+          "ticker": "HRTA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:39.233Z",
+          "updatedAt": "2026-12-05T12:23:58.255Z"
+        },
+        {
+          "id": "ui-1795975232855-j15h",
+          "ticker": "FILM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:32.855Z",
+          "updatedAt": "2026-12-05T12:23:58.913Z"
+        },
+        {
+          "id": "ui-1795975224790-qby4",
+          "ticker": "FOLK",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:24.790Z",
+          "updatedAt": "2026-12-05T12:23:59.570Z"
+        },
+        {
+          "id": "ui-1795975216387-ds6s",
+          "ticker": "TRUE",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:16.387Z",
+          "updatedAt": "2026-12-07T18:03:48.477Z"
+        },
+        {
+          "id": "ui-1795975211806-jszr",
+          "ticker": "TRIN",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:11.806Z",
+          "updatedAt": "2026-12-07T18:03:59.527Z"
+        },
+        {
+          "id": "ui-1795975206333-0kue",
+          "ticker": "TPIA",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:00:06.332Z",
+          "updatedAt": "2026-12-07T18:10:59.931Z"
+        },
+        {
+          "id": "ui-1795975197375-mz3m",
+          "ticker": "DEWA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:59:57.375Z",
+          "updatedAt": "2026-12-05T12:24:05.409Z"
+        },
+        {
+          "id": "ui-1795974540423-b7h4",
+          "ticker": "HUMI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:49:00.423Z",
+          "updatedAt": "2026-12-05T12:24:05.968Z"
+        },
+        {
+          "id": "ui-1795974535627-p14k",
+          "ticker": "GTSI",
+          "category": "D",
+          "note": "> 70",
+          "createdAt": "2026-11-29T17:48:55.627Z",
+          "updatedAt": "2026-12-05T12:25:20.411Z"
+        },
+        {
+          "id": "ui-1795974521273-c53j",
+          "ticker": "SOCI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:48:41.272Z",
+          "updatedAt": "2026-12-05T12:24:06.971Z"
+        },
+        {
+          "id": "ui-1795974517266-4rky",
+          "ticker": "WINS",
+          "category": "S",
+          "note": "510 / < 500",
+          "createdAt": "2026-11-29T17:48:37.266Z",
+          "updatedAt": "2026-12-02T00:26:46.201Z"
+        },
+        {
+          "id": "ui-1795974512390-q89p",
+          "ticker": "HAIS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:48:32.390Z",
+          "updatedAt": "2026-12-05T12:24:08.245Z"
+        },
+        {
+          "id": "ui-1795974506702-bhnq",
+          "ticker": "ASSA",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T17:48:26.702Z",
+          "updatedAt": "2026-12-08T01:08:04.391Z"
+        },
+        {
+          "id": "ui-1795974502206-r3l8",
+          "ticker": "SMDR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:48:22.206Z",
+          "updatedAt": "2026-12-05T12:24:09.124Z"
+        },
+        {
+          "id": "ui-1795974492828-bja0",
+          "ticker": "ESSA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:48:12.828Z",
+          "updatedAt": "2026-12-05T12:24:09.815Z"
+        },
+        {
+          "id": "ui-1795974486889-c6lq",
+          "ticker": "AKRA",
+          "category": "B",
+          "note": "",
+          "createdAt": "2026-11-29T17:48:06.889Z",
+          "updatedAt": "2026-12-05T17:10:00.866Z"
+        },
+        {
+          "id": "ui-1795974478582-wloq",
+          "ticker": "BDMN",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:58.582Z",
+          "updatedAt": "2026-12-08T01:16:19.224Z"
+        },
+        {
+          "id": "ui-1795974474199-fj4t",
+          "ticker": "TKIM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:54.199Z",
+          "updatedAt": "2026-12-05T12:24:11.286Z"
+        },
+        {
+          "id": "ui-1795974469164-aaxk",
+          "ticker": "INKP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:49.164Z",
+          "updatedAt": "2026-12-05T12:24:11.599Z"
+        },
+        {
+          "id": "ui-1795974453217-5tim",
+          "ticker": "PGEO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:33.217Z",
+          "updatedAt": "2026-12-05T12:25:21.383Z"
+        },
+        {
+          "id": "ui-1795974448326-g2aj",
+          "ticker": "PTBA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:28.326Z",
+          "updatedAt": "2026-12-05T12:24:12.054Z"
+        },
+        {
+          "id": "ui-1795974441386-wx3l",
+          "ticker": "MORA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:21.386Z",
+          "updatedAt": "2026-12-05T12:24:12.379Z"
+        },
+        {
+          "id": "ui-1795974436300-shmp",
+          "ticker": "EXCL",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:16.300Z",
+          "updatedAt": "2026-12-05T12:24:12.795Z"
+        },
+        {
+          "id": "ui-1795974430455-ucx6",
+          "ticker": "TLKM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:10.455Z",
+          "updatedAt": "2026-12-05T12:24:20.685Z"
+        },
+        {
+          "id": "ui-1795974426060-2hjy",
+          "ticker": "ISAT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:06.060Z",
+          "updatedAt": "2026-12-05T12:24:21.709Z"
+        },
+        {
+          "id": "ui-1795974421567-wcad",
+          "ticker": "DSSA",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:47:01.567Z",
+          "updatedAt": "2026-12-08T02:08:30.080Z"
+        },
+        {
+          "id": "ui-1795974415837-uaxk",
+          "ticker": "BULL",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:55.837Z",
+          "updatedAt": "2026-12-05T12:25:23.227Z"
+        },
+        {
+          "id": "ui-1795974411139-tc6e",
+          "ticker": "KETR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:51.139Z",
+          "updatedAt": "2026-12-05T12:25:23.805Z"
+        },
+        {
+          "id": "ui-1795974407074-mb3l",
+          "ticker": "POWR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:47.074Z",
+          "updatedAt": "2026-12-05T12:24:23.151Z"
+        },
+        {
+          "id": "ui-1795974402332-hswx",
+          "ticker": "DMAS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:42.332Z",
+          "updatedAt": "2026-12-05T12:24:24.729Z"
+        },
+        {
+          "id": "ui-1795974398394-hgew",
+          "ticker": "KIJA",
+          "category": "B",
+          "note": "110",
+          "createdAt": "2026-11-29T17:46:38.394Z",
+          "updatedAt": "2026-12-07T17:24:43.883Z"
+        },
+        {
+          "id": "ui-1795974394237-1707",
+          "ticker": "BSDE",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:34.237Z",
+          "updatedAt": "2026-12-08T01:29:00.011Z"
+        },
+        {
+          "id": "ui-1795974389260-w6a2",
+          "ticker": "PWON",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:29.259Z",
+          "updatedAt": "2026-12-05T12:24:27.757Z"
+        },
+        {
+          "id": "ui-1795974381410-7pgh",
+          "ticker": "APLN",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:21.410Z",
+          "updatedAt": "2026-12-07T17:50:17.485Z"
+        },
+        {
+          "id": "ui-1795974374990-bdls",
+          "ticker": "CTRA",
+          "category": "D",
+          "note": "> 460 defend",
+          "createdAt": "2026-11-29T17:46:14.990Z",
+          "updatedAt": "2026-12-05T12:25:41.244Z"
+        },
+        {
+          "id": "ui-1795974370041-5bif",
+          "ticker": "SMRA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:10.041Z",
+          "updatedAt": "2026-12-05T12:24:29.688Z"
+        },
+        {
+          "id": "ui-1795974365046-e828",
+          "ticker": "NRCA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:46:05.046Z",
+          "updatedAt": "2026-12-05T12:24:29.869Z"
+        },
+        {
+          "id": "ui-1795974359155-vc4o",
+          "ticker": "SSIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:45:59.155Z",
+          "updatedAt": "2026-12-05T12:25:26.568Z"
+        },
+        {
+          "id": "ui-1795974345920-ocma",
+          "ticker": "ARKO",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T17:45:45.920Z",
+          "updatedAt": "2026-12-07T18:16:02.241Z"
+        },
+        {
+          "id": "ui-1795974341495-s8n7",
+          "ticker": "PADI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:45:41.495Z",
+          "updatedAt": "2026-12-05T12:24:30.854Z"
+        },
+        {
+          "id": "ui-1795974335759-465p",
+          "ticker": "INDY",
+          "category": "D",
+          "note": "must bo  1700",
+          "createdAt": "2026-11-29T17:45:35.759Z",
+          "updatedAt": "2026-12-07T18:20:54.230Z"
+        },
+        {
+          "id": "ui-1795974330867-291f",
+          "ticker": "TINS",
+          "category": "C",
+          "note": "near TP point",
+          "createdAt": "2026-11-29T17:45:30.867Z",
+          "updatedAt": "2026-12-07T18:21:22.860Z"
+        },
+        {
+          "id": "ui-1795974326429-1v5c",
+          "ticker": "MINA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:45:26.429Z",
+          "updatedAt": "2026-12-05T12:24:34.431Z"
+        },
+        {
+          "id": "ui-1795974319362-iczg",
+          "ticker": "BUVA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:45:19.362Z",
+          "updatedAt": "2026-12-05T12:24:35.768Z"
+        },
+        {
+          "id": "ui-1795974315282-6z7l",
+          "ticker": "RATU",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:45:15.282Z",
+          "updatedAt": "2026-12-05T12:24:36.150Z"
+        },
+        {
+          "id": "ui-1795974310118-sjs0",
+          "ticker": "RAJA",
+          "category": "A",
+          "note": "> 470 key - 496 Dev QVWAP",
+          "createdAt": "2026-11-29T17:45:10.118Z",
+          "updatedAt": "2026-12-07T16:45:50.190Z"
+        },
+        {
+          "id": "ui-1795974283978-pw7t",
+          "ticker": "SCMA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:43.978Z",
+          "updatedAt": "2026-12-05T12:24:36.979Z"
+        },
+        {
+          "id": "ui-1795974274442-x34y",
+          "ticker": "BBYB",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:34.442Z",
+          "updatedAt": "2026-12-08T01:17:23.668Z"
+        },
+        {
+          "id": "ui-1795974270520-ur5j",
+          "ticker": "ARTO",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:30.520Z",
+          "updatedAt": "2026-12-07T18:16:51.833Z"
+        },
+        {
+          "id": "ui-1795974264923-i166",
+          "ticker": "BBNI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:24.923Z",
+          "updatedAt": "2026-12-08T01:15:28.131Z"
+        },
+        {
+          "id": "ui-1795974259798-kjuu",
+          "ticker": "BBRI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:19.798Z",
+          "updatedAt": "2026-12-08T01:15:29.785Z"
+        },
+        {
+          "id": "ui-1795974255313-fs5g",
+          "ticker": "BBCA",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:15.313Z",
+          "updatedAt": "2026-12-08T01:15:22.314Z"
+        },
+        {
+          "id": "ui-1795974249723-4tcg",
+          "ticker": "BMRI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:09.723Z",
+          "updatedAt": "2026-12-08T01:19:10.691Z"
+        },
+        {
+          "id": "ui-1795974244668-uuns",
+          "ticker": "BRIS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:04.668Z",
+          "updatedAt": "2026-12-05T12:24:40.474Z"
+        },
+        {
+          "id": "ui-1795974240016-thl7",
+          "ticker": "CUAN",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:44:00.016Z",
+          "updatedAt": "2026-12-05T12:25:28.665Z"
+        },
+        {
+          "id": "ui-1795974234780-4pmq",
+          "ticker": "CDIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:43:54.780Z",
+          "updatedAt": "2026-12-05T12:24:41.980Z"
+        },
+        {
+          "id": "ui-1795974230481-u3j4",
+          "ticker": "PTRO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:43:50.481Z",
+          "updatedAt": "2026-12-05T12:24:42.316Z"
+        },
+        {
+          "id": "ui-1795974221846-iip2",
+          "ticker": "BNBR",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T17:43:41.846Z",
+          "updatedAt": "2026-12-08T01:23:28.775Z"
+        },
+        {
+          "id": "ui-1795974024821-aacz",
+          "ticker": "BRPT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:40:24.821Z",
+          "updatedAt": "2026-12-05T12:25:29.933Z"
+        },
+        {
+          "id": "ui-1795974017195-tdhb",
+          "ticker": "EMTK",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:40:17.195Z",
+          "updatedAt": "2026-12-05T12:24:43.152Z"
+        },
+        {
+          "id": "ui-1795974012411-vuzx",
+          "ticker": "KOTA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:40:12.411Z",
+          "updatedAt": "2026-12-05T12:25:30.303Z"
+        },
+        {
+          "id": "ui-1795974006861-qdki",
+          "ticker": "VKTR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:40:06.861Z",
+          "updatedAt": "2026-12-08T01:08:16.394Z"
+        },
+        {
+          "id": "ui-1795974001015-6sgp",
+          "ticker": "ENRG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:40:01.015Z",
+          "updatedAt": "2026-12-05T12:25:30.751Z"
+        },
+        {
+          "id": "ui-1795973994300-ldna",
+          "ticker": "BUMI",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-11-29T17:39:54.300Z",
+          "updatedAt": "2026-12-08T01:32:42.351Z"
+        },
+        {
+          "id": "ui-1795973985601-xq0g",
+          "ticker": "BRMS",
+          "category": "C",
+          "note": "> 316 Close",
+          "createdAt": "2026-11-29T17:39:45.601Z",
+          "updatedAt": "2026-12-07T18:20:01.160Z"
+        },
+        {
+          "id": "ui-1795973973309-i22x",
+          "ticker": "EMAS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:39:33.309Z",
+          "updatedAt": "2026-12-05T12:24:44.270Z"
+        },
+        {
+          "id": "ui-1795973963182-wr9j",
+          "ticker": "MDKA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:39:23.182Z",
+          "updatedAt": "2026-12-05T12:25:40.788Z"
+        },
+        {
+          "id": "ui-1795973958456-tk5g",
+          "ticker": "MBMA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T17:39:18.456Z",
+          "updatedAt": "2026-12-05T12:24:44.874Z"
+        },
+        {
+          "id": "ui-1795973953474-6d9a",
+          "ticker": "ADMR",
+          "category": "C",
+          "note": "> 1165",
+          "createdAt": "2026-11-29T17:39:13.474Z",
+          "updatedAt": "2026-12-07T17:34:05.458Z"
+        },
+        {
+          "id": "ui-1795973947027-xm7a",
+          "ticker": "AADI",
+          "category": "S",
+          "note": "",
+          "createdAt": "2026-11-29T17:39:07.027Z",
+          "updatedAt": "2026-12-07T16:47:44.954Z"
+        },
+        {
+          "id": "ui-007",
+          "ticker": "ANTM",
+          "category": "C",
+          "note": "Korelasi kuat dengan harga emas dunia. Ideal untuk setup breakout base konsolidasi.",
+          "createdAt": "2026-11-05T08:00:00.000Z",
+          "updatedAt": "2026-12-07T17:33:25.368Z"
+        },
+        {
+          "id": "ui-008",
+          "ticker": "ADRO",
+          "category": "C",
+          "note": "Sering membentuk pola konsolidasi rapi sebelum rally. Disiplin TP parsial di resistance.",
+          "createdAt": "2026-11-05T08:05:00.000Z",
+          "updatedAt": "2026-12-07T17:16:23.760Z"
+        },
+        {
+          "id": "ui-009",
+          "ticker": "BREN",
+          "category": "C",
+          "note": "Beta tinggi dan pergerakan sangat cepat. Wajib gunakan sizing terukur & stop loss ketat.",
+          "createdAt": "2026-11-05T08:10:00.000Z",
+          "updatedAt": "2026-12-08T01:26:09.181Z"
+        }
+      ]
+    },
+    {
+      "id": "uni-1795977646508-2r8n",
+      "name": "PGK Pancing",
+      "description": "",
+      "color": "blue",
+      "items": [
+        {
+          "id": "ui-1796317312357-84un",
+          "ticker": "HUMI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-12-03T17:01:52.357Z",
+          "updatedAt": "2026-12-05T12:24:05.968Z"
+        },
+        {
+          "id": "ui-1796086213267-8lvt",
+          "ticker": "WIFI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-12-01T00:50:13.267Z",
+          "updatedAt": "2026-12-07T17:54:50.519Z"
+        },
+        {
+          "id": "ui-1795978721400-wjd1",
+          "ticker": "TOBA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:58:41.400Z",
+          "updatedAt": "2026-12-05T12:22:55.648Z"
+        },
+        {
+          "id": "ui-1795978709923-4lng",
+          "ticker": "CTRA",
+          "category": "D",
+          "note": "liat retrace nya",
+          "createdAt": "2026-11-29T18:58:29.922Z",
+          "updatedAt": "2026-12-05T12:25:41.244Z"
+        },
+        {
+          "id": "ui-1795978707320-inc7",
+          "ticker": "KIJA",
+          "category": "B",
+          "note": "110",
+          "createdAt": "2026-11-29T18:58:27.320Z",
+          "updatedAt": "2026-12-07T17:24:43.883Z"
+        },
+        {
+          "id": "ui-1795978687659-mp2p",
+          "ticker": "ADRO",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:58:07.659Z",
+          "updatedAt": "2026-12-07T17:16:23.760Z"
+        },
+        {
+          "id": "ui-1795978678806-lbxg",
+          "ticker": "AMRT",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:58.806Z",
+          "updatedAt": "2026-12-07T17:51:48.222Z"
+        },
+        {
+          "id": "ui-1795978672297-qwew",
+          "ticker": "ITMG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:52.297Z",
+          "updatedAt": "2026-12-05T12:23:22.385Z"
+        },
+        {
+          "id": "ui-1795978660087-fbuh",
+          "ticker": "DSNG",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:40.087Z",
+          "updatedAt": "2026-12-08T02:06:59.961Z"
+        },
+        {
+          "id": "ui-1795978650904-5utm",
+          "ticker": "MYOR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:30.904Z",
+          "updatedAt": "2026-12-05T12:23:06.915Z"
+        },
+        {
+          "id": "ui-1795978647590-izg3",
+          "ticker": "UNVR",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:27.590Z",
+          "updatedAt": "2026-12-07T18:03:34.289Z"
+        },
+        {
+          "id": "ui-1795978644428-0ohz",
+          "ticker": "WINS",
+          "category": "S",
+          "note": "<500",
+          "createdAt": "2026-11-29T18:57:24.428Z",
+          "updatedAt": "2026-12-01T17:10:43.416Z"
+        },
+        {
+          "id": "ui-1795978635105-0ujf",
+          "ticker": "ICBP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:15.105Z",
+          "updatedAt": "2026-12-05T12:23:28.888Z"
+        },
+        {
+          "id": "ui-1795978631802-e6zw",
+          "ticker": "INDF",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:11.802Z",
+          "updatedAt": "2026-12-05T12:23:29.250Z"
+        },
+        {
+          "id": "ui-1795978628113-c3ps",
+          "ticker": "AADI",
+          "category": "S",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:08.113Z",
+          "updatedAt": "2026-12-07T16:47:44.954Z"
+        },
+        {
+          "id": "ui-1795978597958-r348",
+          "ticker": "TLKM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:56:37.958Z",
+          "updatedAt": "2026-12-05T12:24:20.685Z"
+        },
+        {
+          "id": "ui-1795978550126-7xc9",
+          "ticker": "SMDR",
+          "category": "D",
+          "note": "312 -1 std dev",
+          "createdAt": "2026-11-29T18:55:50.126Z",
+          "updatedAt": "2026-12-05T12:24:09.124Z"
+        },
+        {
+          "id": "ui-1795978542794-m2t8",
+          "ticker": "RMKE",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:42.794Z",
+          "updatedAt": "2026-12-05T12:23:35.905Z"
+        },
+        {
+          "id": "ui-1795978535352-tgef",
+          "ticker": "MINA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:35.352Z",
+          "updatedAt": "2026-12-05T12:24:34.431Z"
+        },
+        {
+          "id": "ui-1795978515017-r2xw",
+          "ticker": "SMRA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:15.017Z",
+          "updatedAt": "2026-12-05T12:24:29.688Z"
+        },
+        {
+          "id": "ui-1795978507021-8myw",
+          "ticker": "GGRM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:07.021Z",
+          "updatedAt": "2026-12-05T12:25:10.725Z"
+        },
+        {
+          "id": "ui-1795978495051-gx2l",
+          "ticker": "DKFT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:55.051Z",
+          "updatedAt": "2026-12-05T12:23:43.004Z"
+        },
+        {
+          "id": "ui-1795978490433-4gpg",
+          "ticker": "INCO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:50.433Z",
+          "updatedAt": "2026-12-05T12:25:15.022Z"
+        },
+        {
+          "id": "ui-1795978486299-jgcp",
+          "ticker": "ANTM",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:46.299Z",
+          "updatedAt": "2026-12-07T17:33:25.368Z"
+        },
+        {
+          "id": "ui-1795978475297-2cic",
+          "ticker": "BIPI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:35.297Z",
+          "updatedAt": "2026-12-08T01:18:45.783Z"
+        },
+        {
+          "id": "ui-1795978467355-ivyb",
+          "ticker": "GTSI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:27.355Z",
+          "updatedAt": "2026-12-05T12:25:20.411Z"
+        },
+        {
+          "id": "ui-1795978463773-xdww",
+          "ticker": "ADMR",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:23.773Z",
+          "updatedAt": "2026-12-07T17:34:05.458Z"
+        },
+        {
+          "id": "ui-1795978455829-ha61",
+          "ticker": "AMMN",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:15.829Z",
+          "updatedAt": "2026-12-07T17:31:59.420Z"
+        },
+        {
+          "id": "ui-1795978336431-zki7",
+          "ticker": "APLN",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:52:16.431Z",
+          "updatedAt": "2026-12-07T17:50:17.485Z"
+        },
+        {
+          "id": "ui-1795978063443-l00c",
+          "ticker": "RAJA",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:43.443Z",
+          "updatedAt": "2026-12-07T16:45:50.190Z"
+        },
+        {
+          "id": "ui-1795978058216-atnx",
+          "ticker": "ISAT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:38.216Z",
+          "updatedAt": "2026-12-05T12:24:21.709Z"
+        },
+        {
+          "id": "ui-1795978049246-44i0",
+          "ticker": "GZCO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:29.246Z",
+          "updatedAt": "2026-12-08T01:07:09.270Z"
+        },
+        {
+          "id": "ui-1795978045825-se2h",
+          "ticker": "INDY",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:25.825Z",
+          "updatedAt": "2026-12-07T18:20:54.230Z"
+        },
+        {
+          "id": "ui-1795978036532-krwf",
+          "ticker": "KETR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:16.532Z",
+          "updatedAt": "2026-12-05T12:25:23.805Z"
+        },
+        {
+          "id": "ui-1795978032450-bd8z",
+          "ticker": "BRMS",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:12.450Z",
+          "updatedAt": "2026-12-07T18:20:01.160Z"
+        },
+        {
+          "id": "ui-1795978020272-fz08",
+          "ticker": "BRPT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:00.272Z",
+          "updatedAt": "2026-12-05T12:25:29.933Z"
+        },
+        {
+          "id": "ui-1795978014327-nkvq",
+          "ticker": "BUMI",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:54.326Z",
+          "updatedAt": "2026-12-08T01:32:42.351Z"
+        },
+        {
+          "id": "ui-1795977972601-m8sn",
+          "ticker": "ENRG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:12.601Z",
+          "updatedAt": "2026-12-05T12:25:30.751Z"
+        },
+        {
+          "id": "ui-1795977964373-g6ot",
+          "ticker": "HRTA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:04.373Z",
+          "updatedAt": "2026-12-05T12:23:58.255Z"
+        },
+        {
+          "id": "ui-1795977960972-ire7",
+          "ticker": "EMAS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:00.972Z",
+          "updatedAt": "2026-12-05T12:24:44.270Z"
+        },
+        {
+          "id": "ui-1795977950024-qgop",
+          "ticker": "MDKA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:50.024Z",
+          "updatedAt": "2026-12-05T12:25:40.788Z"
+        },
+        {
+          "id": "ui-1795977945337-s0aq",
+          "ticker": "ARCI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:45.337Z",
+          "updatedAt": "2026-12-07T17:32:54.340Z"
+        },
+        {
+          "id": "ui-1795977925659-ll8s",
+          "ticker": "BUVA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:25.659Z",
+          "updatedAt": "2026-12-05T12:24:35.768Z"
+        },
+        {
+          "id": "ui-1795977921438-k0m8",
+          "ticker": "TINS",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:21.438Z",
+          "updatedAt": "2026-12-07T18:21:22.860Z"
+        },
+        {
+          "id": "ui-1795977911889-72yw",
+          "ticker": "ARTO",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:11.888Z",
+          "updatedAt": "2026-12-07T18:16:51.833Z"
+        },
+        {
+          "id": "ui-1795977906529-mao6",
+          "ticker": "KOTA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:06.529Z",
+          "updatedAt": "2026-12-05T12:25:30.303Z"
+        },
+        {
+          "id": "ui-1795977895304-c9dn",
+          "ticker": "MBMA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:55.304Z",
+          "updatedAt": "2026-12-05T12:24:44.874Z"
+        },
+        {
+          "id": "ui-1795977889006-mu34",
+          "ticker": "SSIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:49.006Z",
+          "updatedAt": "2026-12-05T12:25:26.568Z"
+        },
+        {
+          "id": "ui-1795977880659-fr5a",
+          "ticker": "BULL",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:40.659Z",
+          "updatedAt": "2026-12-05T12:25:23.227Z"
+        },
+        {
+          "id": "ui-1795977876688-oz00",
+          "ticker": "RATU",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:36.688Z",
+          "updatedAt": "2026-12-05T12:24:36.150Z"
+        },
+        {
+          "id": "ui-1795977865835-5dss",
+          "ticker": "MEDC",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:25.835Z",
+          "updatedAt": "2026-12-05T12:23:46.811Z"
+        },
+        {
+          "id": "ui-1795977859082-vmkq",
+          "ticker": "PTRO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:19.082Z",
+          "updatedAt": "2026-12-05T12:24:42.316Z"
+        },
+        {
+          "id": "ui-1795977850042-xpb1",
+          "ticker": "BRIS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:10.042Z",
+          "updatedAt": "2026-12-05T12:24:40.474Z"
+        },
+        {
+          "id": "ui-1795977826929-nuxo",
+          "ticker": "BBYB",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:46.929Z",
+          "updatedAt": "2026-12-08T01:17:23.668Z"
+        },
+        {
+          "id": "ui-1795977823009-921z",
+          "ticker": "CUAN",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:43.009Z",
+          "updatedAt": "2026-12-05T12:25:28.665Z"
+        },
+        {
+          "id": "ui-1795977819698-u9rn",
+          "ticker": "NCKL",
+          "category": "S",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:39.698Z",
+          "updatedAt": "2026-12-05T12:32:48.084Z"
+        },
+        {
+          "id": "ui-1795977810208-2eo0",
+          "ticker": "NRCA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:30.208Z",
+          "updatedAt": "2026-12-05T12:24:29.869Z"
+        },
+        {
+          "id": "ui-1795977805625-qawe",
+          "ticker": "INET",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:25.625Z",
+          "updatedAt": "2026-12-05T12:25:08.553Z"
+        },
+        {
+          "id": "ui-1795977794131-6lme",
+          "ticker": "TAPG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:14.131Z",
+          "updatedAt": "2026-12-05T12:23:32.441Z"
+        },
+        {
+          "id": "ui-1795977782094-ll70",
+          "ticker": "JPFA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:02.094Z",
+          "updatedAt": "2026-12-05T12:25:07.620Z"
+        },
+        {
+          "id": "ui-1795977775827-42oj",
+          "ticker": "PTBA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:55.827Z",
+          "updatedAt": "2026-12-05T12:24:12.054Z"
+        },
+        {
+          "id": "ui-1795977741248-ceb5",
+          "ticker": "BWPT",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:21.248Z",
+          "updatedAt": "2026-12-07T18:18:53.804Z"
+        },
+        {
+          "id": "ui-1795977733419-qwx3",
+          "ticker": "CDIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:13.419Z",
+          "updatedAt": "2026-12-05T12:24:41.980Z"
+        },
+        {
+          "id": "ui-1795977729712-dqm7",
+          "ticker": "CPIN",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:09.712Z",
+          "updatedAt": "2026-12-08T01:43:00.411Z"
+        },
+        {
+          "id": "ui-1795977722671-5wtc",
+          "ticker": "DOOH",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:02.671Z",
+          "updatedAt": "2026-12-08T02:05:22.786Z"
+        },
+        {
+          "id": "ui-1795977719638-xtv9",
+          "ticker": "PGEO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:41:59.638Z",
+          "updatedAt": "2026-12-05T12:25:21.383Z"
+        },
+        {
+          "id": "ui-1795977703272-c1ex",
+          "ticker": "IRSX",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:41:43.272Z",
+          "updatedAt": "2026-12-05T12:22:56.049Z"
+        },
+        {
+          "id": "ui-1795977674730-i5iy",
+          "ticker": "BREN",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:41:14.730Z",
+          "updatedAt": "2026-12-08T01:26:09.181Z"
+        }
+      ],
+      "createdAt": "2026-11-29T18:40:46.508Z",
+      "updatedAt": "2026-12-08T02:06:59.961Z"
+    },
+    {
+      "id": "uni-1796234122376-99ac",
+      "name": "PGK Pancing (Salinan)",
+      "description": "",
+      "color": "blue",
+      "items": [
+        {
+          "id": "uitem-1796234122376-0-8c6q",
+          "ticker": "WIFI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-12-01T00:50:13.267Z",
+          "updatedAt": "2026-12-07T17:54:50.519Z"
+        },
+        {
+          "id": "uitem-1796234122376-1-dcsm",
+          "ticker": "TOBA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:58:41.400Z",
+          "updatedAt": "2026-12-05T12:22:55.648Z"
+        },
+        {
+          "id": "uitem-1796234122376-2-am4l",
+          "ticker": "CTRA",
+          "category": "D",
+          "note": "liat retrace nya",
+          "createdAt": "2026-11-29T18:58:29.922Z",
+          "updatedAt": "2026-12-05T12:25:41.244Z"
+        },
+        {
+          "id": "uitem-1796234122376-3-dzs2",
+          "ticker": "KIJA",
+          "category": "B",
+          "note": "110",
+          "createdAt": "2026-11-29T18:58:27.320Z",
+          "updatedAt": "2026-12-07T17:24:43.883Z"
+        },
+        {
+          "id": "uitem-1796234122376-4-zo23",
+          "ticker": "ADRO",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:58:07.659Z",
+          "updatedAt": "2026-12-07T17:16:23.760Z"
+        },
+        {
+          "id": "uitem-1796234122376-5-08iq",
+          "ticker": "AMRT",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:58.806Z",
+          "updatedAt": "2026-12-07T17:51:48.222Z"
+        },
+        {
+          "id": "uitem-1796234122376-6-p476",
+          "ticker": "ITMG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:52.297Z",
+          "updatedAt": "2026-12-05T12:23:22.385Z"
+        },
+        {
+          "id": "uitem-1796234122376-7-qmej",
+          "ticker": "DSNG",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:40.087Z",
+          "updatedAt": "2026-12-08T02:06:59.961Z"
+        },
+        {
+          "id": "uitem-1796234122376-8-f4rg",
+          "ticker": "MYOR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:30.904Z",
+          "updatedAt": "2026-12-05T12:23:06.915Z"
+        },
+        {
+          "id": "uitem-1796234122376-9-z1k2",
+          "ticker": "UNVR",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:27.590Z",
+          "updatedAt": "2026-12-07T18:03:34.289Z"
+        },
+        {
+          "id": "uitem-1796234122376-10-pb0n",
+          "ticker": "WINS",
+          "category": "S",
+          "note": "<500",
+          "createdAt": "2026-11-29T18:57:24.428Z",
+          "updatedAt": "2026-12-01T17:10:43.416Z"
+        },
+        {
+          "id": "uitem-1796234122376-11-y3cz",
+          "ticker": "ICBP",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:15.105Z",
+          "updatedAt": "2026-12-05T12:23:28.888Z"
+        },
+        {
+          "id": "uitem-1796234122376-12-dagr",
+          "ticker": "INDF",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:11.802Z",
+          "updatedAt": "2026-12-05T12:23:29.250Z"
+        },
+        {
+          "id": "uitem-1796234122376-13-ozj5",
+          "ticker": "AADI",
+          "category": "S",
+          "note": "",
+          "createdAt": "2026-11-29T18:57:08.113Z",
+          "updatedAt": "2026-12-07T16:47:44.954Z"
+        },
+        {
+          "id": "uitem-1796234122376-14-38du",
+          "ticker": "TLKM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:56:37.958Z",
+          "updatedAt": "2026-12-05T12:24:20.685Z"
+        },
+        {
+          "id": "uitem-1796234122376-15-bckq",
+          "ticker": "SMDR",
+          "category": "D",
+          "note": "312 -1 std dev",
+          "createdAt": "2026-11-29T18:55:50.126Z",
+          "updatedAt": "2026-12-05T12:24:09.124Z"
+        },
+        {
+          "id": "uitem-1796234122376-16-fxtm",
+          "ticker": "RMKE",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:42.794Z",
+          "updatedAt": "2026-12-05T12:23:35.905Z"
+        },
+        {
+          "id": "uitem-1796234122376-17-btcq",
+          "ticker": "MINA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:35.352Z",
+          "updatedAt": "2026-12-05T12:24:34.431Z"
+        },
+        {
+          "id": "uitem-1796234122376-18-ewnr",
+          "ticker": "SMRA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:15.017Z",
+          "updatedAt": "2026-12-05T12:24:29.688Z"
+        },
+        {
+          "id": "uitem-1796234122376-19-5336",
+          "ticker": "GGRM",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:55:07.021Z",
+          "updatedAt": "2026-12-05T12:25:10.725Z"
+        },
+        {
+          "id": "uitem-1796234122376-20-rhvm",
+          "ticker": "DKFT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:55.051Z",
+          "updatedAt": "2026-12-05T12:23:43.004Z"
+        },
+        {
+          "id": "uitem-1796234122376-21-fuk5",
+          "ticker": "INCO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:50.433Z",
+          "updatedAt": "2026-12-05T12:25:15.022Z"
+        },
+        {
+          "id": "uitem-1796234122376-22-0o8f",
+          "ticker": "ANTM",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:46.299Z",
+          "updatedAt": "2026-12-07T17:33:25.368Z"
+        },
+        {
+          "id": "uitem-1796234122376-23-2kcf",
+          "ticker": "BIPI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:35.297Z",
+          "updatedAt": "2026-12-08T01:18:45.783Z"
+        },
+        {
+          "id": "uitem-1796234122376-24-ijoi",
+          "ticker": "GTSI",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:27.355Z",
+          "updatedAt": "2026-12-05T12:25:20.411Z"
+        },
+        {
+          "id": "uitem-1796234122376-25-yf8j",
+          "ticker": "ADMR",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:23.773Z",
+          "updatedAt": "2026-12-07T17:34:05.458Z"
+        },
+        {
+          "id": "uitem-1796234122376-26-50nk",
+          "ticker": "AMMN",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:54:15.829Z",
+          "updatedAt": "2026-12-07T17:31:59.420Z"
+        },
+        {
+          "id": "uitem-1796234122376-27-ncm4",
+          "ticker": "APLN",
+          "category": "F",
+          "note": "",
+          "createdAt": "2026-11-29T18:52:16.431Z",
+          "updatedAt": "2026-12-07T17:50:17.485Z"
+        },
+        {
+          "id": "uitem-1796234122376-28-szhk",
+          "ticker": "RAJA",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:43.443Z",
+          "updatedAt": "2026-12-07T16:45:50.190Z"
+        },
+        {
+          "id": "uitem-1796234122376-29-d33j",
+          "ticker": "ISAT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:38.216Z",
+          "updatedAt": "2026-12-05T12:24:21.709Z"
+        },
+        {
+          "id": "uitem-1796234122376-30-5ayb",
+          "ticker": "GZCO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:29.246Z",
+          "updatedAt": "2026-12-08T01:07:09.270Z"
+        },
+        {
+          "id": "uitem-1796234122376-31-1igk",
+          "ticker": "INDY",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:25.825Z",
+          "updatedAt": "2026-12-07T18:20:54.230Z"
+        },
+        {
+          "id": "uitem-1796234122376-32-kkv7",
+          "ticker": "KETR",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:16.532Z",
+          "updatedAt": "2026-12-05T12:25:23.805Z"
+        },
+        {
+          "id": "uitem-1796234122376-33-pmix",
+          "ticker": "BRMS",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:12.450Z",
+          "updatedAt": "2026-12-07T18:20:01.160Z"
+        },
+        {
+          "id": "uitem-1796234122376-34-nuuk",
+          "ticker": "BRPT",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:47:00.272Z",
+          "updatedAt": "2026-12-05T12:25:29.933Z"
+        },
+        {
+          "id": "uitem-1796234122376-35-m7ds",
+          "ticker": "BUMI",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:54.326Z",
+          "updatedAt": "2026-12-08T01:32:42.351Z"
+        },
+        {
+          "id": "uitem-1796234122376-36-7oz1",
+          "ticker": "ENRG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:12.601Z",
+          "updatedAt": "2026-12-05T12:25:30.751Z"
+        },
+        {
+          "id": "uitem-1796234122376-37-pa21",
+          "ticker": "HRTA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:04.373Z",
+          "updatedAt": "2026-12-05T12:23:58.255Z"
+        },
+        {
+          "id": "uitem-1796234122376-38-4vgf",
+          "ticker": "EMAS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:46:00.972Z",
+          "updatedAt": "2026-12-05T12:24:44.270Z"
+        },
+        {
+          "id": "uitem-1796234122376-39-xs5f",
+          "ticker": "MDKA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:50.024Z",
+          "updatedAt": "2026-12-05T12:25:40.788Z"
+        },
+        {
+          "id": "uitem-1796234122376-40-j46m",
+          "ticker": "ARCI",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:45.337Z",
+          "updatedAt": "2026-12-07T17:32:54.340Z"
+        },
+        {
+          "id": "uitem-1796234122376-41-4w5p",
+          "ticker": "BUVA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:25.659Z",
+          "updatedAt": "2026-12-05T12:24:35.768Z"
+        },
+        {
+          "id": "uitem-1796234122376-42-sbgy",
+          "ticker": "TINS",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:21.438Z",
+          "updatedAt": "2026-12-07T18:21:22.860Z"
+        },
+        {
+          "id": "uitem-1796234122376-43-l1f5",
+          "ticker": "ARTO",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:11.888Z",
+          "updatedAt": "2026-12-07T18:16:51.833Z"
+        },
+        {
+          "id": "uitem-1796234122376-44-f8rr",
+          "ticker": "KOTA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:45:06.529Z",
+          "updatedAt": "2026-12-05T12:25:30.303Z"
+        },
+        {
+          "id": "uitem-1796234122376-45-bcm3",
+          "ticker": "MBMA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:55.304Z",
+          "updatedAt": "2026-12-05T12:24:44.874Z"
+        },
+        {
+          "id": "uitem-1796234122376-46-y20f",
+          "ticker": "SSIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:49.006Z",
+          "updatedAt": "2026-12-05T12:25:26.568Z"
+        },
+        {
+          "id": "uitem-1796234122376-47-tyhg",
+          "ticker": "BULL",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:40.659Z",
+          "updatedAt": "2026-12-05T12:25:23.227Z"
+        },
+        {
+          "id": "uitem-1796234122376-48-t9be",
+          "ticker": "RATU",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:36.688Z",
+          "updatedAt": "2026-12-05T12:24:36.150Z"
+        },
+        {
+          "id": "uitem-1796234122376-49-ykx3",
+          "ticker": "MEDC",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:25.835Z",
+          "updatedAt": "2026-12-05T12:23:46.811Z"
+        },
+        {
+          "id": "uitem-1796234122376-50-lgmp",
+          "ticker": "PTRO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:19.082Z",
+          "updatedAt": "2026-12-05T12:24:42.316Z"
+        },
+        {
+          "id": "uitem-1796234122376-51-aizg",
+          "ticker": "BRIS",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:44:10.042Z",
+          "updatedAt": "2026-12-05T12:24:40.474Z"
+        },
+        {
+          "id": "uitem-1796234122376-52-bjgv",
+          "ticker": "BBYB",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:46.929Z",
+          "updatedAt": "2026-12-08T01:17:23.668Z"
+        },
+        {
+          "id": "uitem-1796234122376-53-tc62",
+          "ticker": "CUAN",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:43.009Z",
+          "updatedAt": "2026-12-05T12:25:28.665Z"
+        },
+        {
+          "id": "uitem-1796234122376-54-wo67",
+          "ticker": "NCKL",
+          "category": "S",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:39.698Z",
+          "updatedAt": "2026-12-05T12:32:48.084Z"
+        },
+        {
+          "id": "uitem-1796234122376-55-wnpf",
+          "ticker": "NRCA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:30.208Z",
+          "updatedAt": "2026-12-05T12:24:29.869Z"
+        },
+        {
+          "id": "uitem-1796234122376-56-6m2f",
+          "ticker": "INET",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:25.625Z",
+          "updatedAt": "2026-12-05T12:25:08.553Z"
+        },
+        {
+          "id": "uitem-1796234122376-57-cdk4",
+          "ticker": "TAPG",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:14.131Z",
+          "updatedAt": "2026-12-05T12:23:32.441Z"
+        },
+        {
+          "id": "uitem-1796234122376-58-ecnq",
+          "ticker": "JPFA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:43:02.094Z",
+          "updatedAt": "2026-12-05T12:25:07.620Z"
+        },
+        {
+          "id": "uitem-1796234122376-59-4f4x",
+          "ticker": "PTBA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:55.827Z",
+          "updatedAt": "2026-12-05T12:24:12.054Z"
+        },
+        {
+          "id": "uitem-1796234122376-60-a4eq",
+          "ticker": "BWPT",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:21.248Z",
+          "updatedAt": "2026-12-07T18:18:53.804Z"
+        },
+        {
+          "id": "uitem-1796234122376-61-sm48",
+          "ticker": "CDIA",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:13.419Z",
+          "updatedAt": "2026-12-05T12:24:41.980Z"
+        },
+        {
+          "id": "uitem-1796234122376-62-jfsl",
+          "ticker": "CPIN",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:09.712Z",
+          "updatedAt": "2026-12-08T01:43:00.411Z"
+        },
+        {
+          "id": "uitem-1796234122376-63-b12i",
+          "ticker": "DOOH",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:42:02.671Z",
+          "updatedAt": "2026-12-08T02:05:22.786Z"
+        },
+        {
+          "id": "uitem-1796234122376-64-ssud",
+          "ticker": "PGEO",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:41:59.638Z",
+          "updatedAt": "2026-12-05T12:25:21.383Z"
+        },
+        {
+          "id": "uitem-1796234122376-65-79bj",
+          "ticker": "IRSX",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-11-29T18:41:43.272Z",
+          "updatedAt": "2026-12-05T12:22:56.049Z"
+        },
+        {
+          "id": "uitem-1796234122376-66-r5k7",
+          "ticker": "BREN",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-11-29T18:41:14.730Z",
+          "updatedAt": "2026-12-08T01:26:09.181Z"
+        }
+      ],
+      "createdAt": "2026-12-02T17:55:22.376Z",
+      "updatedAt": "2026-12-08T02:06:59.961Z"
+    },
+    {
+      "id": "uni-1796234188928-uh9u",
+      "name": "Gorengan Guz Anggit",
+      "description": "",
+      "color": "amber",
+      "items": [
+        {
+          "id": "ui-1796458981947-7vcr",
+          "ticker": "SRSN",
+          "category": "E",
+          "note": "",
+          "createdAt": "2026-12-05T08:23:01.947Z",
+          "updatedAt": "2026-12-07T17:32:47.800Z"
+        },
+        {
+          "id": "ui-1796234247187-j651",
+          "ticker": "KOKA",
+          "category": "B",
+          "note": "",
+          "createdAt": "2026-12-02T17:57:27.187Z",
+          "updatedAt": "2026-12-05T07:54:03.017Z"
+        },
+        {
+          "id": "ui-1796234239894-hmsh",
+          "ticker": "SEMA",
+          "category": "C",
+          "note": "",
+          "createdAt": "2026-12-02T17:57:19.894Z",
+          "updatedAt": "2026-12-05T08:19:35.294Z"
+        },
+        {
+          "id": "ui-1796234226347-doza",
+          "ticker": "SUPA",
+          "category": "A",
+          "note": "",
+          "createdAt": "2026-12-02T17:57:06.346Z",
+          "updatedAt": "2026-12-07T17:48:49.103Z"
+        },
+        {
+          "id": "ui-1796234219245-zbb8",
+          "ticker": "STRK",
+          "category": "D",
+          "note": "",
+          "createdAt": "2026-12-02T17:56:59.245Z",
+          "updatedAt": "2026-12-05T08:26:51.865Z"
+        }
+      ],
+      "createdAt": "2026-12-02T17:56:28.928Z",
+      "updatedAt": "2026-12-07T17:48:49.103Z"
+    }
+  ],
+  "studyCases": [
+    {
+      "ticker": "TINS",
+      "date": "2026-12-05",
+      "title": "Weak Hand Hold Bluechip Value Sentimen Stock",
+      "content": "beli deket value Q4 25 bener bener low risk ga ngedeket value nya bahkan, mala lepas banyak di entry karna minim context minim informasi ga digali lagi ga serius merhatiin structure dan trackback value nya\n\njual sembarangan padahal harga dijaga terus tiap closing meanwhile belakang pantang jual sebelum H +1 respon, hilang barang sudah sulit masuk, Composite koreksi, emiten ada yg bisa bertahan\n\nreally weak hand mistake",
+      "tags": [
+        "Pancing",
+        "Swing",
+        "SRisk",
+        "VWAP"
+      ],
+      "id": "sc-1796465867369-t0lt",
+      "createdAt": "2026-12-05T10:17:47.369Z",
+      "updatedAt": "2026-12-05T10:17:47.369Z"
+    },
+    {
+      "ticker": "GZCO",
+      "date": "2026-12-03",
+      "title": "Setup Miss",
+      "content": "Setup dengan Structure bagus dan Small Risk berhari-hari terapantau, MA PGK Play, Volume 2AT, belum dapet flow > hanya nunggu giliran \n\nSangat disayangkan dibiarkan begitu saja begitu pula dengan BWPT, meski tipis tetap masuk tak apa\n\nTerhitung Entry Terbaik 30 November",
+      "tags": [
+        "4Horsemen",
+        "2AT",
+        "SRisk"
+      ],
+      "id": "sc-1796315185351-sdfm",
+      "createdAt": "2026-12-03T16:26:25.351Z",
+      "updatedAt": "2026-12-03T16:26:25.351Z"
+    }
+  ],
+  "theses": [],
+  "adjustments": [
+    {
+      "date": "2026-11-19",
+      "time": "13:33",
+      "type": "WITHDRAW",
+      "amount": 1000000,
+      "category": "Tarik Dana RDN",
+      "notes": "",
+      "id": "adj-1796111141297-yc3e"
+    }
+  ],
+  "autoStampDuty": {
+    "enabled": true,
+    "thresholdAmount": 10000000,
+    "feeAmount": 10000,
+    "mode": "DAILY_TOTAL"
+  },
+  "brokerSettings": {
+    "buyFeePct": 0.18,
+    "sellFeePct": 0.28,
+    "initialCapital": 10049346,
+    "autoUpdatePricesDaily": true
+  },
+  "reminderSettings": {
+    "enabled": true,
+    "timeWib": "16:15",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "browserNotifications": false,
+    "lastDismissedDate": ""
+  },
+  "customEmitens": [],
+  "chartIndicators": {
+    "sma": {
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false,
+      "60": false,
+      "100": false,
+      "200": false
+    },
+    "quarterlyVwap": false,
+    "quarterlyVwapSd1": true,
+    "quarterlyVwapSd2": true,
+    "yearlyVwap": false,
+    "yearlyVwapSd1": true,
+    "yearlyVwapSd2": true,
+    "showRsi": false,
+    "rsiPeriod": 14,
+    "showVolume": true,
+    "showVolumeMa": true,
+    "volumeMaPeriod": 20,
+    "showAvgPriceLine": false,
+    "showTradeMarkers": false
+  },
+  "chartDrawings": {
+    "BUMI": [
+      {
+        "id": "drw-1796693534693-eqv1",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-16",
+            "price": 140
+          }
+        ]
+      }
+    ],
+    "ICBP": [],
+    "ISAT": [],
+    "MDKA": [],
+    "MINA": [],
+    "RATU": [],
+    "TLKM": [],
+    "ADMR": [
+      {
+        "id": "drw-1796170641087-ygpr",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "points": [
+          {
+            "time": "2026-10-05",
+            "price": 1165
+          }
+        ],
+        "lineStyle": "dashed"
+      },
+      {
+        "id": "drw-1796466938555-ao1x",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-12",
+            "price": 1165
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 22,
+            "price": 1085
+          }
+        ]
+      },
+      {
+        "id": "drw-1796467158333-0co1",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-19",
+            "price": 1085
+          }
+        ]
+      },
+      {
+        "id": "drw-1796467253262-kued",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 7,
+            "price": 1370
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 68,
+            "price": 1370
+          }
+        ],
+        "text": "Maybe the target sideways ~ value Y 24"
+      },
+      {
+        "id": "drw-1796488896628-7bsv",
+        "type": "text",
+        "color": "#38BDF8",
+        "lineWidth": 1.5,
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 14,
+            "price": 995
+          }
+        ],
+        "text": "now see the respon if face SMA 10"
+      }
+    ],
+    "KIJA": [
+      {
+        "id": "drw-1796220701257-cq2n",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "points": [
+          {
+            "time": "2026-10-26",
+            "price": 132
+          },
+          {
+            "time": "2026-12-02",
+            "futureBarOffset": 17,
+            "price": 106
+          }
+        ]
+      },
+      {
+        "id": "drw-1796220755170-hpt6",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "points": [
+          {
+            "time": "2026-11-04",
+            "price": 102
+          },
+          {
+            "time": "2026-12-02",
+            "futureBarOffset": 23,
+            "price": 102
+          }
+        ],
+        "lineStyle": "dashed"
+      },
+      {
+        "id": "drw-1796303851646-ec9s",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "points": [
+          {
+            "time": "2026-07-07",
+            "price": 146
+          }
+        ],
+        "lineStyle": "dashed"
+      },
+      {
+        "id": "drw-1796303871587-oa1n",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "points": [
+          {
+            "time": "2026-08-18",
+            "price": 123
+          }
+        ],
+        "lineStyle": "dashed"
+      },
+      {
+        "id": "drw-1796663285280-xvup",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-09",
+            "price": 105
+          }
+        ]
+      },
+      {
+        "id": "drw-1796663658608-jjyg",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 6,
+            "price": 110
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 47,
+            "price": 102
+          }
+        ]
+      }
+    ],
+    "INDY": [
+      {
+        "id": "drw-1796222572170-i2m1",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1.8,
+        "points": [
+          {
+            "time": "2025-04-22",
+            "price": 1665
+          }
+        ]
+      },
+      {
+        "id": "drw-1796455467016-80p1",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2025-02-25",
+            "price": 1510
+          }
+        ]
+      },
+      {
+        "id": "drw-1796455557709-092e",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2025-09-01",
+            "price": 1250
+          }
+        ]
+      },
+      {
+        "id": "drw-1796455865558-wzyy",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2024-12-30",
+            "price": 1375
+          }
+        ]
+      }
+    ],
+    "BRMS": [
+      {
+        "id": "drw-1796310440594-0l5i",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1.8,
+        "points": [
+          {
+            "time": "2025-04-08",
+            "price": 274
+          }
+        ]
+      },
+      {
+        "id": "drw-1796310618285-76u7",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1.8,
+        "points": [
+          {
+            "time": 1793610000,
+            "price": 310
+          }
+        ]
+      }
+    ],
+    "CTRA": [
+      {
+        "id": "drw-1796315419175-058v",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2020-05-05",
+            "price": 394
+          }
+        ]
+      },
+      {
+        "id": "drw-1796315455623-jp97",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2020-03-24",
+            "price": 450
+          }
+        ]
+      }
+    ],
+    "GTSI": [
+      {
+        "id": "drw-1796315854186-fuco",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2023-07-31",
+            "price": 60
+          }
+        ]
+      },
+      {
+        "id": "drw-1796315954071-hbri",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2026-10-22",
+            "price": 85
+          }
+        ]
+      }
+    ],
+    "HUMI": [
+      {
+        "id": "drw-1796316364885-q74v",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2025-08-18",
+            "price": 109
+          },
+          {
+            "time": "2026-12-03",
+            "futureBarOffset": 38,
+            "price": 117
+          }
+        ]
+      },
+      {
+        "id": "drw-1796316475680-2qt2",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2026-10-16",
+            "price": 98
+          },
+          {
+            "time": "2026-12-03",
+            "futureBarOffset": 63,
+            "price": 98
+          }
+        ]
+      },
+      {
+        "id": "drw-1796316804304-hg1z",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2026-01-05",
+            "price": 69
+          }
+        ]
+      }
+    ],
+    "BWPT": [
+      {
+        "id": "drw-1796317582267-mtp8",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2024-02-27",
+            "price": 70
+          }
+        ]
+      },
+      {
+        "id": "drw-1796317809116-xzfe",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2025-07-18",
+            "price": 86
+          }
+        ]
+      },
+      {
+        "id": "drw-1796317949651-7g8c",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-15",
+            "price": 95
+          }
+        ]
+      },
+      {
+        "id": "drw-1796454743508-iimj",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-20",
+            "price": 77
+          }
+        ]
+      }
+    ],
+    "GZCO": [
+      {
+        "id": "drw-1796318096961-i44w",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2026-11-02",
+            "price": 104
+          }
+        ]
+      },
+      {
+        "id": "drw-1796318184521-9ndr",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2026-10-13",
+            "price": 145
+          }
+        ]
+      }
+    ],
+    "RAJA": [
+      {
+        "id": "drw-1796321066253-lhg5",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": 1792058400,
+            "price": 550
+          }
+        ]
+      },
+      {
+        "id": "drw-1796321388494-2lpf",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-01-05",
+            "price": 480
+          },
+          {
+            "time": "2026-12-03",
+            "futureBarOffset": 145,
+            "price": 480
+          }
+        ]
+      },
+      {
+        "id": "drw-1796458520583-a0m3",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-16",
+            "price": 378
+          }
+        ]
+      }
+    ],
+    "HRTA": [
+      {
+        "id": "drw-1796321684458-hllf",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "solid",
+        "points": [
+          {
+            "time": "2026-11-03",
+            "price": 1350
+          },
+          {
+            "time": "2026-12-03",
+            "futureBarOffset": 43,
+            "price": 1350
+          }
+        ]
+      }
+    ],
+    "NCKL": [
+      {
+        "id": "drw-1796457333594-jgpb",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dotted",
+        "points": [
+          {
+            "time": "2026-10-19",
+            "price": 650
+          }
+        ]
+      },
+      {
+        "id": "drw-1796659389678-3jdn",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-07",
+            "price": 750
+          }
+        ]
+      },
+      {
+        "id": "drw-1796659922672-nbgl",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-16",
+            "price": 690
+          }
+        ]
+      }
+    ],
+    "SRSN": [
+      {
+        "id": "drw-1796458842001-kl4o",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-23",
+            "price": 77
+          }
+        ]
+      }
+    ],
+    "STRK": [
+      {
+        "id": "drw-1796459096706-cyce",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-08-21",
+            "price": 77
+          }
+        ]
+      }
+    ],
+    "WINS": [
+      {
+        "id": "drw-1796466245909-6lqz",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-01-28",
+            "price": 470
+          }
+        ]
+      },
+      {
+        "id": "drw-1796466553042-vtyg",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 4,
+            "price": 505
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 84,
+            "price": 470
+          }
+        ]
+      },
+      {
+        "id": "drw-1796466610312-traq",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-23",
+            "price": 505
+          }
+        ]
+      }
+    ],
+    "AMMN": [
+      {
+        "id": "drw-1796473052951-cw2t",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2025-04-14",
+            "price": 5225
+          }
+        ]
+      },
+      {
+        "id": "drw-1796473086823-ccox",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2023-08-07",
+            "price": 2900
+          }
+        ]
+      },
+      {
+        "id": "drw-1796473186821-w0tb",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-05-26",
+            "price": 3100
+          }
+        ]
+      },
+      {
+        "id": "drw-1796473259745-h4nd",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-05-11",
+            "price": 3900
+          }
+        ]
+      }
+    ],
+    "AADI": [
+      {
+        "id": "drw-1796487589567-4j6a",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-03-02",
+            "price": 9500
+          }
+        ]
+      },
+      {
+        "id": "drw-1796487613683-zh9n",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-02-23",
+            "price": 9350
+          }
+        ]
+      },
+      {
+        "id": "drw-1796487881670-wvd4",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-05-11",
+            "price": 8800
+          }
+        ]
+      }
+    ],
+    "ADRO": [
+      {
+        "id": "drw-1796489111099-22kk",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2024-11-26",
+            "price": 2070
+          }
+        ]
+      },
+      {
+        "id": "drw-1796489275795-45r7",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 7,
+            "price": 2390
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 79,
+            "price": 2300
+          }
+        ]
+      }
+    ],
+    "AGRO": [
+      {
+        "id": "drw-1796489579774-1e8p",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2012-06-01",
+            "price": 99.78
+          }
+        ]
+      },
+      {
+        "id": "drw-1796489640203-7b29",
+        "type": "ray",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-21",
+            "price": 123
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 4,
+            "price": 123
+          }
+        ]
+      },
+      {
+        "id": "drw-1796489760678-x4sx",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-20",
+            "price": 102
+          }
+        ]
+      }
+    ],
+    "AKRA": [
+      {
+        "id": "drw-1796490209427-o8sz",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2016-12-01",
+            "price": 1080
+          }
+        ]
+      },
+      {
+        "id": "drw-1796490623191-7t1m",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 11,
+            "price": 1195
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 143,
+            "price": 1080
+          }
+        ]
+      },
+      {
+        "id": "drw-1796490686515-nuz8",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-08-27",
+            "price": 1160
+          }
+        ]
+      },
+      {
+        "id": "drw-1796491310601-2w1t",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-03-16",
+            "price": 1215
+          }
+        ]
+      }
+    ],
+    "AMRT": [
+      {
+        "id": "drw-1796491854956-qb5d",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2018-07-01",
+            "price": 895
+          }
+        ]
+      },
+      {
+        "id": "drw-1796491961390-gb0a",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-15",
+            "price": 1220
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 59,
+            "price": 1125
+          }
+        ]
+      },
+      {
+        "id": "drw-1796492069212-9kt6",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-20",
+            "price": 940
+          }
+        ]
+      }
+    ],
+    "ANTM": [
+      {
+        "id": "drw-1796581340582-enad",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-02",
+            "price": 2450
+          }
+        ]
+      },
+      {
+        "id": "drw-1796581446535-lhev",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 5,
+            "price": 2590
+          }
+        ]
+      }
+    ],
+    "APEX": [
+      {
+        "id": "drw-1796581917596-tjxx",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2025-06-23",
+            "price": 179
+          }
+        ]
+      },
+      {
+        "id": "drw-1796582041961-42m3",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-02",
+            "price": 105
+          }
+        ]
+      }
+    ],
+    "APLN": [
+      {
+        "id": "drw-1796582174496-fa0i",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2020-03-17",
+            "price": 75
+          }
+        ]
+      },
+      {
+        "id": "drw-1796582221815-bjgf",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 16,
+            "price": 79
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 69,
+            "price": 75
+          }
+        ]
+      }
+    ],
+    "ARCI": [
+      {
+        "id": "drw-1796585851785-l4bk",
+        "type": "ray",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-11",
+            "price": 830
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 136,
+            "price": 830
+          }
+        ]
+      },
+      {
+        "id": "drw-1796585870130-v4m8",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-15",
+            "price": 1195
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 123,
+            "price": 1060
+          }
+        ]
+      }
+    ],
+    "ARKO": [
+      {
+        "id": "drw-1796586149026-ec83",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2024-02-26",
+            "price": 1265
+          }
+        ]
+      }
+    ],
+    "ARTO": [
+      {
+        "id": "drw-1796586244493-7d68",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2020-03-01",
+            "price": 609.56
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 21,
+            "price": 660
+          }
+        ],
+        "locked": true
+      },
+      {
+        "id": "drw-1796586331015-x12x",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2020-03-24",
+            "price": 489.3
+          }
+        ]
+      }
+    ],
+    "ASRI": [
+      {
+        "id": "drw-1796586603416-h2p0",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2020-03-01",
+            "price": 87
+          }
+        ]
+      },
+      {
+        "id": "drw-1796586609252-mezg",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-01",
+            "price": 91
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 45,
+            "price": 91
+          }
+        ]
+      },
+      {
+        "id": "drw-1796586616900-1aq6",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 26,
+            "price": 93
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 26,
+            "price": 93
+          }
+        ]
+      },
+      {
+        "id": "drw-1796586643253-xq4a",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-23",
+            "price": 100
+          },
+          {
+            "time": "2026-12-04",
+            "futureBarOffset": 37,
+            "price": 100
+          }
+        ]
+      }
+    ],
+    "ASSA": [
+      {
+        "id": "drw-1796586766376-u2oj",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 2,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2025-04-01",
+            "price": 468
+          }
+        ]
+      }
+    ],
+    "WIFI": [
+      {
+        "id": "drw-1796666042999-ed2r",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-12",
+            "price": 730
+          }
+        ]
+      }
+    ],
+    "VKTR": [
+      {
+        "id": "drw-1796666157511-9kkq",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-04-24",
+            "price": 260
+          }
+        ]
+      }
+    ],
+    "TPIA": [
+      {
+        "id": "drw-1796666687833-z7we",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2017-08-01",
+            "price": 1048.75
+          }
+        ]
+      },
+      {
+        "id": "drw-1796666855102-pu6f",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-26",
+            "price": 1505
+          }
+        ]
+      }
+    ],
+    "TOTL": [
+      {
+        "id": "drw-1796667142352-gtxh",
+        "type": "ray",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-09-30",
+            "price": 1035
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 40,
+            "price": 1035
+          }
+        ]
+      }
+    ],
+    "AUTO": [
+      {
+        "id": "drw-1796692254264-nmsi",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-16",
+            "price": 2850
+          }
+        ]
+      }
+    ],
+    "BBCA": [
+      {
+        "id": "drw-1796692402088-d8jw",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-13",
+            "price": 5850
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 26,
+            "price": 5825
+          }
+        ]
+      }
+    ],
+    "BBTN": [
+      {
+        "id": "drw-1796692554009-857p",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-15",
+            "price": 1025
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 26,
+            "price": 950
+          }
+        ]
+      }
+    ],
+    "BBYB": [
+      {
+        "id": "drw-1796692600751-lzje",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-15",
+            "price": 189
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 31,
+            "price": 167
+          }
+        ]
+      }
+    ],
+    "BIPI": [
+      {
+        "id": "drw-1796692700610-6u86",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2024-02-01",
+            "price": 70
+          }
+        ]
+      }
+    ],
+    "BREN": [
+      {
+        "id": "drw-1796693125087-e58s",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-05-25",
+            "price": 2300
+          }
+        ]
+      }
+    ],
+    "BRIS": [
+      {
+        "id": "drw-1796693206461-ikgx",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-04",
+            "price": 1070
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 18,
+            "price": 1080
+          }
+        ]
+      }
+    ],
+    "BSDE": [
+      {
+        "id": "drw-1796693295640-u8vx",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2008-07-01",
+            "price": 413.05
+          }
+        ]
+      }
+    ],
+    "BULL": [
+      {
+        "id": "drw-1796693383123-8ry1",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2022-12-01",
+            "price": 196
+          }
+        ]
+      },
+      {
+        "id": "drw-1796693407651-z242",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-11",
+            "price": 258
+          }
+        ]
+      }
+    ],
+    "BUVA": [
+      {
+        "id": "drw-1796693586528-bgm1",
+        "type": "trendline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-06",
+            "price": 250
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 49,
+            "price": 356
+          }
+        ]
+      }
+    ],
+    "CDIA": [
+      {
+        "id": "drw-1796693898747-s91p",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-13",
+            "price": 374
+          }
+        ]
+      },
+      {
+        "id": "drw-1796693904162-vgwe",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-02",
+            "price": 316
+          }
+        ]
+      }
+    ],
+    "CLEO": [
+      {
+        "id": "drw-1796693938616-b42u",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-01-29",
+            "price": 346
+          }
+        ]
+      }
+    ],
+    "COIN": [
+      {
+        "id": "drw-1796694121428-eqhw",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-11-06",
+            "price": 256
+          }
+        ]
+      },
+      {
+        "id": "drw-1796694138978-f664",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-29",
+            "price": 312
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 15,
+            "price": 298
+          }
+        ]
+      }
+    ],
+    "CUAN": [
+      {
+        "id": "drw-1796694375042-d8hm",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2024-03-18",
+            "price": 443
+          }
+        ]
+      },
+      {
+        "id": "drw-1796694413477-vgbg",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2023-09-11",
+            "price": 315
+          }
+        ]
+      }
+    ],
+    "DATA": [
+      {
+        "id": "drw-1796694472438-bytm",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2025-02-10",
+            "price": 815
+          }
+        ]
+      }
+    ],
+    "DEWA": [
+      {
+        "id": "drw-1796694908381-xo4w",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-08",
+            "price": 234
+          }
+        ]
+      },
+      {
+        "id": "drw-1796694920102-hv1i",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-10-15",
+            "price": 298
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 23,
+            "price": 260
+          }
+        ]
+      }
+    ],
+    "DKFT": [
+      {
+        "id": "drw-1796695024015-tm2y",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-09-11",
+            "price": 690
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 26,
+            "price": 680
+          }
+        ]
+      }
+    ],
+    "DMAS": [
+      {
+        "id": "drw-1796695074198-ghk1",
+        "type": "rect",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-24",
+            "price": 150
+          },
+          {
+            "time": "2026-12-07",
+            "futureBarOffset": 34,
+            "price": 142
+          }
+        ]
+      }
+    ],
+    "DOOH": [
+      {
+        "id": "drw-1796695456806-9ryq",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-04-10",
+            "price": 184
+          }
+        ]
+      }
+    ],
+    "DSSA": [
+      {
+        "id": "drw-1796695677364-nv32",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-05-29",
+            "price": 410
+          }
+        ]
+      },
+      {
+        "id": "drw-1796695697973-ycyx",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-06-02",
+            "price": 535
+          }
+        ]
+      }
+    ],
+    "ELSA": [
+      {
+        "id": "drw-1796695725473-utae",
+        "type": "hline",
+        "color": "#38BDF8",
+        "lineWidth": 1,
+        "lineStyle": "dashed",
+        "points": [
+          {
+            "time": "2026-01-29",
+            "price": 540
+          }
+        ]
+      }
+    ]
+  },
+  "chartScaleMode": "logarithmic"
+}
